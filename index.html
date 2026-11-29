@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>단어카드</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -34,14 +34,14 @@ h1{font-size:22px;margin:0}h3{margin:0 0 12px}
 .si{flex:1;min-width:0;cursor:pointer}.sn{font-weight:600}
 .dt{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 3px 0 6px;vertical-align:middle}
 .dt.ok{background:var(--ok)}.dt.cf{background:var(--conf)}.dt.nw{background:var(--new)}
-.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;align-items:center}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 14px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;align-items:center}
 .bar>*{max-width:520px;width:100%}
 .bar .row .b{flex:1;padding:10px 6px;font-size:14px}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
 .ov[hidden]{display:none}
 .sheet{background:var(--card);width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px 24px}
 .in{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:10px;font:inherit;margin:4px 0 10px}
-textarea.in{min-height:110px;resize:vertical}
+textarea.in{min-height:calc(130px + env(safe-area-inset-bottom,0px));resize:vertical}
 label.l{display:block;font-size:13px;color:var(--mut);margin-top:6px}
 .opt{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0 10px}
 .opt label{display:flex;align-items:center;gap:6px}
