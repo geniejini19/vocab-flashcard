@@ -1,6 +1,767 @@
 {
  "folders": [
   {
+   "name": "Nonfiction S4",
+   "sets": [
+    {
+     "id": "nf4-week7",
+     "name": "Week 7",
+     "cards": [
+      {
+       "w": "alien",
+       "p": "noun",
+       "d": "someone or something not from earth",
+       "x": "",
+       "b": [
+        {
+         "s": "The alien arrived in Roswell, eager to meet the humans- but first he had to hide his UFO!",
+         "a": "alien"
+        }
+       ]
+      },
+      {
+       "w": "comprehend",
+       "p": "verb",
+       "d": "to understand",
+       "x": "",
+       "b": [
+        {
+         "s": "Try as he might, the student couldn't comprehend the really difficult math question on the board.",
+         "a": "comprehend"
+        }
+       ]
+      },
+      {
+       "w": "bandana",
+       "p": "noun",
+       "d": "a large handkerchief that can be tied around the head",
+       "x": "",
+       "b": [
+        {
+         "s": "The cowboy fixed his bandana around his face as he rode along the dusty path.",
+         "a": "bandana"
+        }
+       ]
+      },
+      {
+       "w": "suddenly",
+       "p": "adverb",
+       "d": "without warning",
+       "x": "",
+       "b": [
+        {
+         "s": "Suddenly, the quick, clever fox jumped over the gate, startling the woman reading her book.",
+         "a": "Suddenly"
+        }
+       ]
+      },
+      {
+       "w": "ecstatic",
+       "p": "adjective",
+       "d": "extremely happy",
+       "x": "",
+       "b": [
+        {
+         "s": "The man was ecstatic as his soccer team won the championship. He was jumping up and down and singing.",
+         "a": "ecstatic"
+        }
+       ]
+      },
+      {
+       "w": "riverbank",
+       "p": "noun",
+       "d": "the land at either edge of a stream or flowing body of water",
+       "x": "",
+       "b": [
+        {
+         "s": "Let's meet for a picnic along the Han riverbank. It's such a nice day, maybe we will see some ducks!",
+         "a": "riverbank"
+        }
+       ]
+      },
+      {
+       "w": "instruct",
+       "p": "verb",
+       "d": "to teach",
+       "x": "",
+       "b": [
+        {
+         "s": "The teacher was good at instructing the students on how to do the experiment.",
+         "a": "instructing"
+        }
+       ]
+      },
+      {
+       "w": "issue",
+       "p": "noun",
+       "d": "a problem",
+       "x": "",
+       "b": [
+        {
+         "s": "Before the concert, there was an issue with the microphones, so the singer couldn't perform on time.",
+         "a": "issue"
+        }
+       ]
+      },
+      {
+       "w": "likely",
+       "p": "adjective",
+       "d": "expected, probably",
+       "x": "",
+       "b": [
+        {
+         "s": "It's likely to be raining very heavily today, so take an umbrella out with you!",
+         "a": "likely"
+        }
+       ]
+      },
+      {
+       "w": "encourage",
+       "p": "verb",
+       "d": "to make someone feel confident; to persuade someone to do something",
+       "x": "",
+       "b": [
+        {
+         "s": "She was a little shy and nervous, but her classmate encouraged her to try again.",
+         "a": "encouraged"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nf4-week6",
+     "name": "Week 6",
+     "cards": [
+      {
+       "w": "angry",
+       "p": "adjective",
+       "d": "upset or mad",
+       "x": "",
+       "b": [
+        {
+         "s": "She was angry at the unfair treatment she had received. She showed her frustration with a raised voice and clenched fists.",
+         "a": "angry"
+        }
+       ]
+      },
+      {
+       "w": "band",
+       "p": "noun",
+       "d": "a group, usually musicians",
+       "x": "",
+       "b": [
+        {
+         "s": "The soldiers were a band of brothers, relying on each other to survive the war together.",
+         "a": "band"
+        }
+       ]
+      },
+      {
+       "w": "manual",
+       "p": "noun",
+       "d": "an instruction book; a book of information",
+       "x": "",
+       "b": [
+        {
+         "s": "He studied the car's manual carefully to understand its features and maintenance requirements.",
+         "a": "manual"
+        }
+       ]
+      },
+      {
+       "w": "carefully",
+       "p": "adverb",
+       "d": "slowly, to avoid making mistakes",
+       "x": "",
+       "b": [
+        {
+         "s": "She packed the delicate china plates carefully in bubble wrap to prevent them from breaking during the move.",
+         "a": "carefully"
+        }
+       ]
+      },
+      {
+       "w": "rebel",
+       "p": "verb",
+       "d": "to disobey, to break the rules",
+       "x": "",
+       "b": [
+        {
+         "s": "The children decided to rebel against their parents' bedtime rule by staying up late reading books in secret.",
+         "a": "rebel"
+        }
+       ]
+      },
+      {
+       "w": "quilt",
+       "p": "noun",
+       "d": "a bed covering; a thick blanket",
+       "x": "",
+       "b": [
+        {
+         "s": "The beautiful, patchwork quilt on her bed was a family treasure, passed down from mother to daughter.",
+         "a": "quilt"
+        }
+       ]
+      },
+      {
+       "w": "outlaw",
+       "p": "noun",
+       "d": "a lawbreaker; a criminal",
+       "x": "",
+       "b": [
+        {
+         "s": "The sneaky outlaw robbed the bank in town last night.",
+         "a": "outlaw"
+        }
+       ]
+      },
+      {
+       "w": "trance",
+       "p": "noun",
+       "d": "a state of not being conscious or half-asleep; deep in thought",
+       "x": "",
+       "b": [
+        {
+         "s": "The hypnotic melody played, and he fell into a deep trance, lost in the music's enchanting rhythm.",
+         "a": "trance"
+        }
+       ]
+      },
+      {
+       "w": "energetic",
+       "p": "adjective",
+       "d": "in an enthusiastic way; with lots of energy",
+       "x": "",
+       "b": [
+        {
+         "s": "The energetic puppy bounded excitedly across the yard, eager to chase the ball.",
+         "a": "energetic"
+        }
+       ]
+      },
+      {
+       "w": "tremble",
+       "p": "verb",
+       "d": "to shake, usually because of being nervous or excited",
+       "x": "",
+       "b": [
+        {
+         "s": "Her hands trembled with nervous excitement as she gave her speech.",
+         "a": "trembled"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nf4-week5",
+     "name": "Week 5",
+     "cards": [
+      {
+       "w": "enslaved",
+       "p": "adjective",
+       "d": "forced to work without pay as a slave",
+       "x": "",
+       "b": [
+        {
+         "s": "The enslaved people finally broke free of their chains and managed to escape their cruel master.",
+         "a": "enslaved"
+        }
+       ]
+      },
+      {
+       "w": "warn",
+       "p": "verb",
+       "d": "to tell someone about danger or something bad",
+       "x": "",
+       "b": [
+        {
+         "s": "The lifeguard blew the whistle to warn swimmers about the coming storm.",
+         "a": "warn"
+        }
+       ]
+      },
+      {
+       "w": "nickname",
+       "p": "noun",
+       "d": "a short, friendly name used with friends",
+       "x": "",
+       "b": [
+        {
+         "s": "Her friends called her \"Sunny\" as a nickname because of her cheerful nature.",
+         "a": "nickname"
+        }
+       ]
+      },
+      {
+       "w": "search",
+       "p": "verb",
+       "d": "to look for something",
+       "x": "",
+       "b": [
+        {
+         "s": "I searched high and low for my missing keys before finding them in the pocket of my jacket.",
+         "a": "searched"
+        }
+       ]
+      },
+      {
+       "w": "damp",
+       "p": "adjective",
+       "d": "wet",
+       "x": "",
+       "b": [
+        {
+         "s": "She hung the clothes out to dry, but they stayed damp due to the wet weather.",
+         "a": "damp"
+        }
+       ]
+      },
+      {
+       "w": "cabin",
+       "p": "noun",
+       "d": "a small house, usually made of wood and often found in forests",
+       "x": "",
+       "b": [
+        {
+         "s": "After years of working a tough job, Bob quit and moved into a cosy cabin in the woods.",
+         "a": "cabin"
+        }
+       ]
+      },
+      {
+       "w": "prove",
+       "p": "verb",
+       "d": "to show that something is definitely true or false",
+       "x": "",
+       "b": [
+        {
+         "s": "He worked hard to prove his theory with solid evidence and convincing arguments.",
+         "a": "prove"
+        }
+       ]
+      },
+      {
+       "w": "soar",
+       "p": "verb",
+       "d": "to fly high",
+       "x": "",
+       "b": [
+        {
+         "s": "The eagle spread its wings and began to soar through the clear blue sky.",
+         "a": "soar"
+        }
+       ]
+      },
+      {
+       "w": "steady",
+       "p": "adjective",
+       "d": "not wobbly; stable; firm",
+       "x": "",
+       "b": [
+        {
+         "s": "The doctor's steady hand meant the surgery was done safely and carefully.",
+         "a": "steady"
+        }
+       ]
+      },
+      {
+       "w": "cruelly",
+       "p": "adverb",
+       "d": "in an unkind, mean way",
+       "x": "",
+       "b": [
+        {
+         "s": "He was criticized for treating his employees cruelly, ignoring their needs and giving them impossible tasks.",
+         "a": "cruelly"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nf4-week3",
+     "name": "Week 3",
+     "cards": [
+      {
+       "w": "shifting",
+       "p": "adjective",
+       "d": "changing position or direction",
+       "x": "",
+       "b": [
+        {
+         "s": "The shifting sands of the desert created landscapes which changed constantly. It was fascinating for visitors!",
+         "a": "shifting"
+        }
+       ]
+      },
+      {
+       "w": "supreme",
+       "p": "adjective",
+       "d": "the most powerful or greatest",
+       "x": "",
+       "b": [
+        {
+         "s": "The baker's croissants were deemed supreme at the pastry competition, and he won first place.",
+         "a": "supreme"
+        }
+       ]
+      },
+      {
+       "w": "medium",
+       "p": "adjective",
+       "d": "a middle amount",
+       "x": "",
+       "b": [
+        {
+         "s": "The medium-sized pizza was the perfect size for sharing between two hungry friends.",
+         "a": "medium"
+        }
+       ]
+      },
+      {
+       "w": "float",
+       "p": "verb",
+       "d": "to sit on a liquid or gas, to not sink",
+       "x": "",
+       "b": [
+        {
+         "s": "The boat floats gently on the calm lake, its reflection shimmering in the water.",
+         "a": "floats"
+        }
+       ]
+      },
+      {
+       "w": "chew",
+       "p": "verb",
+       "d": "to crush and mash with teeth",
+       "x": "",
+       "b": [
+        {
+         "s": "The steak was difficult to chew because it was overcooked and tough.",
+         "a": "chew"
+        }
+       ]
+      },
+      {
+       "w": "flour",
+       "p": "noun",
+       "d": "a white powder used for baking, often made from grains or rice",
+       "x": "",
+       "b": [
+        {
+         "s": "She sifted the flour into a bowl before mixing it with other ingredients to bake a cake.",
+         "a": "flour"
+        }
+       ]
+      },
+      {
+       "w": "profession",
+       "p": "noun",
+       "d": "a job",
+       "x": "",
+       "b": [
+        {
+         "s": "Her profession as a veterinarian allowed her to care for a variety of animals.",
+         "a": "profession"
+        }
+       ]
+      },
+      {
+       "w": "gentle",
+       "p": "adjective",
+       "d": "not extreme, calm, mild",
+       "x": "",
+       "b": [
+        {
+         "s": "He spoke in a gentle tone to comfort his upset friend.",
+         "a": "gentle"
+        }
+       ]
+      },
+      {
+       "w": "sprig",
+       "p": "noun",
+       "d": "a small part of a plant",
+       "x": "",
+       "b": [
+        {
+         "s": "She hung up sprigs of holly around her house for Christmas. The red berries looked very festive.",
+         "a": "sprigs"
+        }
+       ]
+      },
+      {
+       "w": "thrust",
+       "p": "verb",
+       "d": "to push suddenly in a direction",
+       "x": "",
+       "b": [
+        {
+         "s": "The knight swiftly thrust his sword and beat his opponent in the duel.",
+         "a": "thrust"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nf4-week2",
+     "name": "Week 2",
+     "cards": [
+      {
+       "w": "govern",
+       "p": "verb",
+       "d": "to rule over; to manage; to control",
+       "x": "",
+       "b": [
+        {
+         "s": "The king governed his kingdom with kindness and wisdom.",
+         "a": "governed"
+        }
+       ]
+      },
+      {
+       "w": "equator",
+       "p": "noun",
+       "d": "a line that splits Earth into north and south, around the middle of the planet",
+       "x": "",
+       "b": [
+        {
+         "s": "The equator divides the Earth into the Northern and Southern Hemispheres, encircling the planet at its widest point.",
+         "a": "equator"
+        }
+       ]
+      },
+      {
+       "w": "holy",
+       "p": "adjective",
+       "d": "religious, to do with gods and divine power",
+       "x": "",
+       "b": [
+        {
+         "s": "The holy temple was a place of peace and prayer for people of all ages.",
+         "a": "holy"
+        }
+       ]
+      },
+      {
+       "w": "tower",
+       "p": "noun",
+       "d": "a tall building",
+       "x": "",
+       "b": [
+        {
+         "s": "Rapunzel finally escaped from her tall, lonely tower, finally free after years stuck inside.",
+         "a": "tower"
+        }
+       ]
+      },
+      {
+       "w": "excessive",
+       "p": "adjective",
+       "d": "too much",
+       "x": "",
+       "b": [
+        {
+         "s": "The excessive heat during the summer months made it difficult to work without feeling hot and tired.",
+         "a": "excessive"
+        }
+       ]
+      },
+      {
+       "w": "spade",
+       "p": "noun",
+       "d": "a tool used to dig",
+       "x": "",
+       "b": [
+        {
+         "s": "He used a spade to dig a hole in the garden for planting new flowers.",
+         "a": "spade"
+        }
+       ]
+      },
+      {
+       "w": "empire",
+       "p": "noun",
+       "d": "a large country or group of countries ruled by one leader",
+       "x": "",
+       "b": [
+        {
+         "s": "The Roman empire ruled over many lands, showing its power and influence over the ancient world.",
+         "a": "empire"
+        }
+       ]
+      },
+      {
+       "w": "blast",
+       "p": "verb",
+       "d": "to explode or cause to explode",
+       "x": "",
+       "b": [
+        {
+         "s": "The army used dynamite to blast through the thick castle walls.",
+         "a": "blast"
+        }
+       ]
+      },
+      {
+       "w": "inventor",
+       "p": "noun",
+       "d": "a person who creates or devises new devices or methods",
+       "x": "",
+       "b": [
+        {
+         "s": "The inventor's workshop was filled with sketches, tools, and experiments aimed at creating new machines.",
+         "a": "inventor"
+        }
+       ]
+      },
+      {
+       "w": "dune",
+       "p": "noun",
+       "d": "a hill of sand built by wind or the flow of water",
+       "x": "",
+       "b": [
+        {
+         "s": "The desert dunes stretched endlessly, like mountains of golden sand.",
+         "a": "dunes"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nf4-week1",
+     "name": "Week 1",
+     "cards": [
+      {
+       "w": "cheat",
+       "p": "verb",
+       "d": "to do something unfair; to break the rules to win",
+       "x": "",
+       "b": [
+        {
+         "s": "He was caught trying to cheat on the exam by looking at his neighbor's answers.",
+         "a": "cheat"
+        }
+       ]
+      },
+      {
+       "w": "brush",
+       "p": "noun",
+       "d": "a tool with bristles or hairs, used to paint",
+       "x": "",
+       "b": [
+        {
+         "s": "He dipped the brush into the blue paint and carefully began his art project.",
+         "a": "brush"
+        }
+       ]
+      },
+      {
+       "w": "core",
+       "p": "noun",
+       "d": "the middle of something",
+       "x": "",
+       "b": [
+        {
+         "s": "She carefully removed the apple core before slicing the fruit for the pie.",
+         "a": "core"
+        }
+       ]
+      },
+      {
+       "w": "cone",
+       "p": "noun",
+       "d": "a shape that is like a round, 3D triangle",
+       "x": "",
+       "b": [
+        {
+         "s": "The ice cream shop served a delicious, crispy cone with a scoop of ice cream on top.",
+         "a": "cone"
+        }
+       ]
+      },
+      {
+       "w": "hoard",
+       "p": "verb",
+       "d": "to keep lots of something",
+       "x": "",
+       "b": [
+        {
+         "s": "The dragon hoarded gold and precious gems, and jealously protected them.",
+         "a": "hoarded"
+        }
+       ]
+      },
+      {
+       "w": "priest",
+       "p": "noun",
+       "d": "a religious leader",
+       "x": "",
+       "b": [
+        {
+         "s": "The priest led the prayer during the service at the church.",
+         "a": "priest"
+        }
+       ]
+      },
+      {
+       "w": "badge",
+       "p": "noun",
+       "d": "a piece of fabric or metal pinned onto clothing to show rank or position",
+       "x": "",
+       "b": [
+        {
+         "s": "He proudly wore his police badge on his uniform, symbolizing his authority and good work.",
+         "a": "badge"
+        }
+       ]
+      },
+      {
+       "w": "banner",
+       "p": "noun",
+       "d": "a long flag",
+       "x": "",
+       "b": [
+        {
+         "s": "The team proudly held up their championship banner after winning the tournament.",
+         "a": "banner"
+        }
+       ]
+      },
+      {
+       "w": "parade",
+       "p": "noun",
+       "d": "a public festival, often with music, dancers and performers",
+       "x": "",
+       "b": [
+        {
+         "s": "The city held a grand parade to celebrate the soccer team's win. There were music bands, dancers, and lots of people in the streets.",
+         "a": "parade"
+        }
+       ]
+      },
+      {
+       "w": "calmly",
+       "p": "adverb",
+       "d": "in a quiet and controlled manner",
+       "x": "",
+       "b": [
+        {
+         "s": "She calmly reassured her younger brother during the thunderstorm, comforting him with stories until he fell asleep.",
+         "a": "calmly"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "name": "Fiction S4",
    "sets": [
     {
