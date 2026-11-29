@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>단어 플래시카드</title>
+<style>
+:root{--bg:#f6f6f3;--fg:#1f2328;--card:#fff;--mut:#6b7280;--line:#e3e3df;--pri:#2563eb;--pri2:#eaf1ff;--new:#9ca3af;--conf:#f59e0b;--ok:#22c55e;--bad:#dc2626}
+@media(prefers-color-scheme:dark){:root{--bg:#101214;--fg:#e8e8e6;--card:#1b1e21;--mut:#9aa0a6;--line:#2c3033;--pri:#6ea0ff;--pri2:#1c2a44}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+#app{max-width:520px;margin:0 auto;padding:14px 14px 20px}
+h1{font-size:22px;margin:0}h3{margin:0 0 12px}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:14px;justify-content:space-between}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mut{color:var(--mut)}.sm{font-size:13px}.sp{flex:1}
+.b{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:11px 14px;font-size:15px;font-weight:600;cursor:pointer}
+.b.sm{padding:7px 11px;font-size:13px;border-radius:10px}
+.b.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.b.ghost{background:transparent}
+.b.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.b.cf{background:var(--conf);border-color:var(--conf);color:#fff}
+.b:disabled,.b.off{opacity:.4;pointer-events:none}
+.fol{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px}
+.fh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.set{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.cb{width:22px;height:22px;flex:none;accent-color:var(--pri)}
+.si{flex:1;min-width:0;cursor:pointer}.sn{font-weight:600}
+.dt{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 3px 0 6px;vertical-align:middle}
+.dt.ok{background:var(--ok)}.dt.cf{background:var(--conf)}.dt.nw{background:var(--new)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;align-items:center}
+.bar>*{max-width:520px;width:100%}
+.bar .row .b{flex:1;padding:10px 6px;font-size:14px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.ov[hidden]{display:none}
+.sheet{background:var(--card);width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px 24px}
+.in{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:10px;font:inherit;margin:4px 0 10px}
+textarea.in{min-height:110px;resize:vertical}
+label.l{display:block;font-size:13px;color:var(--mut);margin-top:6px}
+.opt{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0 10px}
+.opt label{display:flex;align-items:center;gap:6px}
+.opt input{accent-color:var(--pri);width:18px;height:18px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:20px;min-height:260px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;cursor:pointer;user-select:none}
+.fc .w{font-size:38px;font-weight:700;word-break:break-word}
+.fc .p{color:var(--pri);font-weight:600}
+.fc .d{font-size:19px}
+.fc .x{font-size:15px;color:var(--mut);background:var(--bg);padding:8px 12px;border-radius:10px}
+.tag{display:inline-block;background:var(--pri2);color:var(--pri);border-radius:8px;padding:2px 9px;font-size:12px;font-weight:700}
+.stat{display:inline-block;width:11px;height:11px;border-radius:50%}
+.crd{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.crd>div{flex:1;min-width:0}
+.res{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.res.bad{background:rgba(220,38,38,.08)}
+.res .mark{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
+.res.bad .mark{background:var(--bad);border-color:var(--bad)}
+.blank{font-size:20px;line-height:1.6}
+.hl{color:var(--ok);font-weight:700}
+.big{font-size:42px;font-weight:700;margin:6px 0}
+.tg{display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--fg);font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:4px}
+.sw{position:relative;width:44px;height:26px;border-radius:13px;background:var(--line);transition:background .2s;display:inline-block}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}
+.sw.on{background:var(--ok)}.sw.on::after{left:21px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%}
+#toast.on{opacity:1}
+.pg{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.pg>i{display:block;height:100%;background:var(--pri)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal" class="ov" hidden><div class="sheet" id="sheet"></div></div>
+<div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+(function(){
+var KEY='vocab_v1';
+var TYPES={word:'단어',blank:'빈칸'};
+var ORDER=['word','blank'];
+var canSpeak='speechSynthesis' in window;
+var S,V={name:'home'},SEL={},Q=null,pending=null;
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(){return Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function toast(m){var t=$('toast');t.textContent=m;t.className='on';clearTimeout(toast.h);toast.h=setTimeout(function(){t.className=''},2200)}
+
+/* ---------- 저장 ---------- */
+function load(){try{var r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return null}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function defaults(){
+  S.folders=S.folders||[];S.prog=S.prog||{};
+  var d={order:'seq',skipKnown:false,onlyConf:false,types:{word:true,blank:true},blankAll:false,rate:0.9,showQ:false};
+  S.set=S.set||{};for(var k in d)if(S.set[k]===undefined)S.set[k]=d[k];
+  if(!S.set.types||S.set.types.word===undefined)S.set.types={word:true,blank:true};
+}
+var SEED={
+ 'Week 5':[
+  ['ripe','adjective','wholly developed, especially of fruit ready to be eaten',[['This mango is riper than that one.','riper']]],
+  ['sprightly','adjective','energetic and in good health (normally used for old people)',[['She looks sprightlier than her sister.','sprightlier']]],
+  ['achieve','verb','to do something difficult',[['She achieved her goal after years of hard work.','achieved']]],
+  ['vibrate','verb','to shake quickly',[['My phone vibrates when a message comes in.','vibrates']]],
+  ['stir','verb','to mix a liquid gently',[['He stirred the soup with a wooden spoon.','stirred']]],
+  ['kettle','noun','a pot used to boil water',[['There are two kettles in the kitchen.','kettles']]],
+  ['dump','noun','a place that is full of trash, like a landfill',[['We took the old sofa to the dump.','dump']]],
+  ['dam','noun','a huge wall that holds water back',[['Many dams were built along the river.','dams']]],
+  ['ahead','adjective','in front',[['Look at the road ahead.','ahead']]],
+  ['tablecloth','noun','a large piece of cloth, used to cover a table',[['She spread a clean tablecloth on the table.','tablecloth']]]
+ ],
+ 'Week 6':[
+  ["can't stand",'phrase','to hate something, or someone',[["He couldn't stand the noise.","couldn't stand"]]],
+  ['see red','phrase','to be angry',[['He saw red when he heard the lie.','saw red']]],
+  ['whisker','noun','hairs growing on the face, like a cat or tiger',[["The cat's whiskers twitched.",'whiskers']]],
+  ['bristly','adjective','with short, sharp hairs',[['His beard felt bristly against my cheek.','bristly']]],
+  ['flap','verb','to wave something, such as a wing, to fly',[['The bird flapped its wings.','flapped']]],
+  ['slug','noun','a snail with no shell',[['There were three slugs in the garden.','slugs']]],
+  ['disgusting','adjective','horrible or gross',[['The milk smelled disgusting.','disgusting']]],
+  ['smash','verb','to break something',[['He smashed the plate on the floor.','smashed']]],
+  ['peep','verb','to look secretly at something',[['She peeped through the keyhole.','peeped']]],
+  ['biscuit','noun','a thin cookie that is usually sweet',[['I ate two biscuits with my tea.','biscuits']]]
+ ]
+};
+function seed(){
+  var sets=[];
+  Object.keys(SEED).forEach(function(n){
+    sets.push({id:uid(),name:n,cards:SEED[n].map(function(r){return {id:uid(),w:r[0],p:r[1],d:r[2],x:'',b:r[3].map(function(b){return {s:b[0],a:b[1]}})}})});
+  });
+  return {folders:[{id:uid(),name:'Fiction',sets:sets}],prog:{},set:{}};
+}
+S=load();if(!S){S=seed();}defaults();save();
+
+/* ---------- 진행 기록 ---------- */
+function prog(id){return S.prog[id]||{st:'new',streak:0,seen:0,wrong:0,last:0}}
+function mark(id,ok){
+  var p=prog(id);p.seen++;p.last=Date.now();
+  if(ok){p.st='known'}else{p.wrong++;p.st='conf'}
+  S.prog[id]=p;
+}
+function counts(cards){var k=0,c=0,n=0;cards.forEach(function(cd){var s=prog(cd.id).st;if(s==='known')k++;else if(s==='conf')c++;else n++});return {k:k,c:c,n:n}}
+function findSet(fid,sid){var f=S.folders.filter(function(x){return x.id===fid})[0];var s=f&&f.sets.filter(function(x){return x.id===sid})[0];return {f:f,s:s}}
+function selectedSets(){var out=[];S.folders.forEach(function(f){f.sets.forEach(function(s){if(SEL[s.id])out.push({f:f,s:s})})});return out}
+function selCards(){var out=[];selectedSets().forEach(function(x){x.s.cards.forEach(function(c){out.push(c)})});return out}
+
+/* ---------- 읽어주기 ---------- */
+function pickVoice(){
+  var vs=speechSynthesis.getVoices().filter(function(v){return /^en/i.test(v.lang)});
+  var pref=['Samantha','Ava','Allison','Google US English','Karen','Daniel'];
+  for(var i=0;i<pref.length;i++){var v=vs.filter(function(x){return x.name.indexOf(pref[i])>=0})[0];if(v)return v}
+  return vs.filter(function(v){return /en-US/i.test(v.lang)})[0]||vs[0]||null;
+}
+function say(t){
+  if(!canSpeak||!t)return;
+  try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';var v=pickVoice();if(v)u.voice=v;u.rate=S.set.rate;speechSynthesis.speak(u)}catch(e){}
+}
+
+/* ---------- 빈칸 ---------- */
+function blankOf(b){
+  var i=b.s.toLowerCase().indexOf(String(b.a).toLowerCase());
+  if(i<0||!b.a)return null;
+  return {pre:b.s.slice(0,i),ans:b.s.slice(i,i+b.a.length),post:b.s.slice(i+b.a.length)};
+}
+
+/* ---------- 모달 ---------- */
+function openModal(h){$('sheet').innerHTML=h;$('modal').hidden=false}
+function closeModal(){$('modal').hidden=true;$('sheet').innerHTML='';pending=null}
+function askText(title,val,cb){
+  openModal('<h3>'+esc(title)+'</h3><input id="tx" class="in" value="'+esc(val)+'"><div class="row"><button class="b sp" data-a="closeModal">취소</button><button class="b pri sp" id="okb">확인</button></div>');
+  $('okb').onclick=function(){var v=$('tx').value.trim();if(!v)return;closeModal();cb(v)};
+}
+function ask(msg,cb){
+  openModal('<p>'+esc(msg)+'</p><div class="row"><button class="b sp" data-a="closeModal">취소</button><button class="b pri sp" id="okb">확인</button></div>');
+  $('okb').onclick=function(){closeModal();cb()};
+}
+
+/* ---------- 홈 ---------- */
+function renderHome(){
+  var h='<div class="top"><h1>단어장</h1><div class="row"><button class="b sm" data-a="addFolder">+ 폴더</button><button class="b sm" data-a="importOpen">가져오기</button><button class="b sm" data-a="backupOpen">⋯</button></div></div>';
+  if(!S.folders.length)h+='<p class="mut">폴더를 만들거나 가져오기로 시작하세요.</p>';
+  S.folders.forEach(function(f){
+    h+='<section class="fol"><div class="fh"><b>'+esc(f.name)+'</b><span class="mut sm">'+f.sets.length+'세트</span><span class="sp"></span><button class="b sm" data-a="addSet" data-f="'+f.id+'">+ 세트</button><button class="b sm ghost" data-a="folderMenu" data-f="'+f.id+'">⋯</button></div>';
+    if(!f.sets.length)h+='<div class="mut sm" style="padding:8px 0">세트가 없어요.</div>';
+    f.sets.forEach(function(s){
+      var d=counts(s.cards);
+      h+='<div class="set"><input type="checkbox" class="cb" data-sel="'+s.id+'"'+(SEL[s.id]?' checked':'')+'><div class="si" data-a="quickFlash" data-f="'+f.id+'" data-s="'+s.id+'"><div class="sn">'+esc(s.name)+'</div><div class="mut sm">'+s.cards.length+'장 <i class="dt ok"></i>'+d.k+' <i class="dt cf"></i>'+d.c+' <i class="dt nw"></i>'+d.n+'</div></div><button class="b sm ghost" data-a="setMenu" data-f="'+f.id+'" data-s="'+s.id+'">⋯</button></div>';
+    });
+    h+='</section>';
+  });
+  h+='<div style="height:150px"></div><div id="bar" class="bar"></div>';
+  app.innerHTML=h;updateBar();
+}
+function updateBar(){
+  var b=$('bar');if(!b)return;
+  var n=selectedSets().length,m=selCards().length;
+  b.innerHTML='<div class="sm mut" style="text-align:center">'+(n?('선택 '+n+'세트 · '+m+'장'):'카드셋을 체크하세요 (여러 개 선택 가능)')+'</div>'+
+  '<div class="row'+(n?'':' off')+'" style="'+(n?'':'opacity:.4;pointer-events:none')+'"><button class="b" data-a="mode" data-m="flash">플래시카드</button><button class="b" data-a="mode" data-m="self">연습하기</button><button class="b pri" data-a="mode" data-m="test">테스트</button></div>';
+}
+
+/* ---------- 세트 편집 ---------- */
+function renderEdit(){
+  var r=findSet(V.fid,V.sid);if(!r.s){V={name:'home'};return render()}
+  var h='<div class="top"><button class="b sm" data-a="home">← 뒤로</button><b>'+esc(r.s.name)+'</b><button class="b sm pri" data-a="cardAdd">+ 카드</button></div>';
+  if(!r.s.cards.length)h+='<p class="mut">카드가 없어요.</p>';
+  r.s.cards.forEach(function(c){
+    var st=prog(c.id).st;var col=st==='known'?'var(--ok)':st==='conf'?'var(--conf)':'var(--new)';
+    h+='<div class="crd"><i class="stat" style="background:'+col+'"></i><div><b>'+esc(c.w)+'</b> <span class="mut sm">'+esc(c.p)+'</span><div class="sm">'+esc(c.d)+'</div><div class="sm mut">빈칸 문장 '+(c.b||[]).length+'개'+(c.x?' · 예문 있음':'')+'</div></div><button class="b sm" data-a="cardEdit" data-c="'+c.id+'">편집</button></div>';
+  });
+  app.innerHTML=h;
+}
+function cardForm(c){
+  c=c||{w:'',p:'',d:'',x:'',b:[]};
+  var bl=(c.b||[]).map(function(b){return b.s+' | '+b.a}).join('\n');
+  openModal('<h3>'+(c.id?'카드 편집':'카드 추가')+'</h3>'+
+   '<label class="l">스펠링</label><input id="f_w" class="in" value="'+esc(c.w)+'">'+
+   '<label class="l">품사 (noun, verb, adjective, phrase …)</label><input id="f_p" class="in" value="'+esc(c.p)+'">'+
+   '<label class="l">영어 뜻</label><input id="f_d" class="in" value="'+esc(c.d)+'">'+
+   '<label class="l">예문 (선택, "예문 보기"에서만 보여요)</label><input id="f_x" class="in" value="'+esc(c.x)+'">'+
+   '<label class="l">빈칸 문장 (한 줄에 하나: 완성 문장 | 정답 형태)</label><textarea id="f_b" class="in" placeholder="She goes to school. | goes">'+esc(bl)+'</textarea>'+
+   '<div class="row">'+(c.id?'<button class="b" data-a="cardDel" data-c="'+c.id+'" style="color:var(--bad)">삭제</button>':'')+'<span class="sp"></span><button class="b" data-a="closeModal">취소</button><button class="b pri" id="okb">저장</button></div>');
+  $('okb').onclick=function(){
+    var w=$('f_w').value.trim();if(!w){toast('스펠링을 입력하세요');return}
+    var b=[];$('f_b').value.split(/\r?\n/).forEach(function(l){var i=l.lastIndexOf('|');if(i<0)return;var s=l.slice(0,i).trim(),a=l.slice(i+1).trim();if(s&&a)b.push({s:s,a:a})});
+    var r=findSet(V.fid,V.sid);
+    var card=c.id?r.s.cards.filter(function(x){return x.id===c.id})[0]:{id:uid()};
+    card.w=w;card.p=$('f_p').value.trim();card.d=$('f_d').value.trim();card.x=$('f_x').value.trim();card.b=b;
+    if(!c.id)r.s.cards.push(card);
+    save();closeModal();render();
+  };
+}
+
+/* ---------- 가져오기 ---------- */
+var HK={w:['word','스펠링','단어','spelling'],p:['pos','품사'],d:['뜻','meaning','def'],x:['예문','example'],bs:['빈칸','blank'],a:['정답','answer']};
+function rowsToCards(rows){
+  rows=rows.filter(function(r){return r.some(function(x){return String(x).trim()})});
+  if(!rows.length)return [];
+  var map={w:0,p:1,d:2,x:3,bs:4,a:5};
+  var first=rows[0].map(function(x){return String(x).trim().toLowerCase()});
+  var isHead=first.some(function(x){return Object.keys(HK).some(function(k){return HK[k].some(function(h){return x.indexOf(h)>=0})})});
+  if(isHead){
+    var m={};
+    first.forEach(function(x,i){Object.keys(HK).forEach(function(k){if(m[k]===undefined&&HK[k].some(function(h){return x.indexOf(h)>=0}))m[k]=i})});
+    if(m.w===undefined)m.w=0;map=m;rows=rows.slice(1);
+  }
+  var out=[],idx={};
+  rows.forEach(function(r){
+    var g=function(k){var i=map[k];return i===undefined?'':String(r[i]==null?'':r[i]).trim()};
+    var w=g('w');if(!w)return;
+    var key=w.toLowerCase(),c=idx[key];
+    if(!c){c={id:uid(),w:w,p:g('p'),d:g('d'),x:g('x'),b:[]};idx[key]=c;out.push(c)}
+    else{if(!c.p)c.p=g('p');if(!c.d)c.d=g('d');if(!c.x)c.x=g('x')}
+    var bs=g('bs'),a=g('a');if(bs&&a)c.b.push({s:bs,a:a});
+  });
+  return out;
+}
+function parseText(t){
+  return t.split(/\r?\n/).filter(function(l){return l.trim()}).map(function(l){
+    var sep=l.indexOf('\t')>=0?'\t':l.indexOf('|')>=0?'|':',';
+    return l.split(sep).map(function(x){return x.trim()});
+  });
+}
+function folderSelectHtml(id,selId){
+  var h='<select id="'+id+'" class="in">';
+  S.folders.forEach(function(f){h+='<option value="'+f.id+'"'+(f.id===selId?' selected':'')+'>'+esc(f.name)+'</option>'});
+  return h+'<option value="__new">+ 새 폴더 만들기</option></select>';
+}
+function resolveFolder(sel,nameId){
+  if(sel!=='__new')return S.folders.filter(function(f){return f.id===sel})[0];
+  var n=($(nameId).value||'').trim()||'새 폴더';
+  var f=S.folders.filter(function(x){return x.name===n})[0];
+  if(!f){f={id:uid(),name:n,sets:[]};S.folders.push(f)}
+  return f;
+}
+function uniqueName(f,n){var base=n,i=2;while(f.sets.some(function(s){return s.name===n}))n=base+' ('+(i++)+')';return n}
+function importOpen(fid){
+  openModal('<h3>가져오기</h3>'+
+   '<label class="l">넣을 폴더</label>'+folderSelectHtml('i_f',fid||(S.folders[0]&&S.folders[0].id))+
+   '<input id="i_fn" class="in" placeholder="새 폴더 이름 (새 폴더를 고른 경우)">'+
+   '<label class="l">카드셋 이름 (엑셀은 시트 이름이 세트 이름이 돼요)</label><input id="i_n" class="in" placeholder="예: Day 7">'+
+   '<label class="l">엑셀/CSV 파일</label><input id="i_file" type="file" accept=".xlsx,.xls,.csv" class="in">'+
+   '<label class="l">또는 붙여넣기 (탭/| 구분: 스펠링, 품사, 뜻, 예문, 빈칸 문장, 정답) · 내보내기 코드도 가능</label>'+
+   '<textarea id="i_t" class="in" placeholder="ripe\tadjective\twholly developed...\t\tThis mango is riper.\triper"></textarea>'+
+   '<div class="row"><span class="sp"></span><button class="b" data-a="closeModal">취소</button><button class="b pri" id="okb">가져오기</button></div>');
+  pending=null;
+  $('i_file').onchange=function(e){
+    var file=e.target.files[0];if(!file)return;
+    if(typeof XLSX==='undefined'){toast('엑셀 읽기를 불러오지 못했어요. 붙여넣기를 써 주세요');return}
+    var r=new FileReader();
+    r.onload=function(ev){try{
+      var wb=XLSX.read(ev.target.result,{type:'array'});
+      pending=wb.SheetNames.map(function(n){return {name:n,rows:XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:''})}});
+      toast('시트 '+pending.length+'개를 읽었어요');
+    }catch(err){toast('파일을 읽지 못했어요')}};
+    r.readAsArrayBuffer(file);
+  };
+  $('okb').onclick=function(){
+    var txt=$('i_t').value.trim();
+    if(!pending&&txt.indexOf('VOCAB1:')===0){importCode(txt);return}
+    var f=resolveFolder($('i_f').value,'i_fn');var nm=$('i_n').value.trim();var made=0;
+    if(pending){
+      pending.forEach(function(sh){
+        var cards=rowsToCards(sh.rows);if(!cards.length)return;
+        var name=(pending.length===1&&nm)?nm:sh.name;
+        f.sets.push({id:uid(),name:uniqueName(f,name),cards:cards});made++;
+      });
+    }else if(txt){
+      var cards=rowsToCards(parseText(txt));
+      if(cards.length){f.sets.push({id:uid(),name:uniqueName(f,nm||'새 카드셋'),cards:cards});made++}
+    }
+    if(!made){toast('가져올 카드가 없어요');return}
+    save();closeModal();V={name:'home'};render();toast(made+'개 세트를 가져왔어요');
+  };
+}
+function encode(o){return 'VOCAB1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+function decode(t){return JSON.parse(decodeURIComponent(escape(atob(t.replace(/^VOCAB1:/,'').replace(/\s/g,'')))))}
+function importCode(t){
+  var j;try{j=decode(t)}catch(e){toast('코드를 읽지 못했어요');return}
+  if(j.type==='full'){
+    ask('전체 백업을 불러오면 지금 데이터가 모두 바뀌어요. 계속할까요?',function(){S=j.state;defaults();save();SEL={};V={name:'home'};render();toast('백업을 불러왔어요')});
+    return;
+  }
+  var made=0;
+  (j.folders||[]).forEach(function(jf){
+    var f=S.folders.filter(function(x){return x.name===jf.name})[0];
+    if(!f){f={id:uid(),name:jf.name,sets:[]};S.folders.push(f)}
+    jf.sets.forEach(function(js){
+      f.sets.push({id:uid(),name:uniqueName(f,js.name),cards:js.cards.map(function(c){return {id:uid(),w:c.w,p:c.p||'',d:c.d||'',x:c.x||'',b:c.b||[]}})});made++;
+    });
+  });
+  save();closeModal();V={name:'home'};render();toast(made+'개 세트를 가져왔어요');
+}
+function exportView(title,code){
+  openModal('<h3>'+esc(title)+'</h3><p class="sm mut">아래 코드를 복사해서 다른 기기의 "가져오기" 붙여넣기 칸에 넣으세요.</p><textarea id="ec" class="in" readonly>'+esc(code)+'</textarea><div class="row"><span class="sp"></span><button class="b" data-a="closeModal">닫기</button><button class="b pri" id="cp">복사</button></div>');
+  $('ec').onfocus=function(){this.select()};
+  $('cp').onclick=function(){
+    var ok=false;
+    try{navigator.clipboard.writeText(code).then(function(){toast('복사했어요')},function(){$('ec').select();toast('코드를 길게 눌러 복사하세요')});ok=true}catch(e){}
+    if(!ok){$('ec').select();toast('코드를 길게 눌러 복사하세요')}
+  };
+}
+function setsExport(list){
+  var by={};
+  list.forEach(function(x){(by[x.f.id]=by[x.f.id]||{name:x.f.name,sets:[]}).sets.push({name:x.s.name,cards:x.s.cards.map(function(c){return {w:c.w,p:c.p,d:c.d,x:c.x,b:c.b}})})});
+  return encode({v:1,type:'sets',folders:Object.keys(by).map(function(k){return by[k]})});
+}
+
+/* ---------- 학습 시작 ---------- */
+function modeSetup(m){
+  var s=S.set;
+  var h='<h3>'+({flash:'플래시카드',self:'연습하기',test:'테스트'}[m])+'</h3>';
+  h+='<label class="l">순서</label><div class="opt"><label><input type="radio" name="o_order" value="seq"'+(s.order==='seq'?' checked':'')+'>순서대로</label><label><input type="radio" name="o_order" value="rand"'+(s.order==='rand'?' checked':'')+'>랜덤</label></div>';
+  h+='<label class="l">대상</label><div class="opt"><label><input type="checkbox" id="o_skip"'+(s.skipKnown?' checked':'')+'>외운 카드 제외</label><label><input type="checkbox" id="o_conf"'+(s.onlyConf?' checked':'')+'>헷갈림만</label></div>';
+  if(m!=='flash'){
+    h+='<label class="l">문제 유형 (단어 → 빈칸 순서로 나와요)</label><div class="opt">';
+    ORDER.forEach(function(t){h+='<label><input type="checkbox" class="o_t" value="'+t+'"'+(s.types[t]?' checked':'')+'>'+TYPES[t]+'</label>'});
+    h+='</div><label class="l">빈칸 문제: 단어당 문장</label><div class="opt"><label><input type="radio" name="o_ba" value="one"'+(!s.blankAll?' checked':'')+'>1개</label><label><input type="radio" name="o_ba" value="all"'+(s.blankAll?' checked':'')+'>전부</label></div>';
+  }
+  h+='<label class="l">읽기 속도</label><select id="o_rate" class="in">';
+  [[0.7,'느리게'],[0.9,'보통'],[1.05,'빠르게']].forEach(function(r){h+='<option value="'+r[0]+'"'+(Math.abs(s.rate-r[0])<0.01?' selected':'')+'>'+r[1]+'</option>'});
+  h+='</select><div class="row"><span class="sp"></span><button class="b" data-a="closeModal">취소</button><button class="b pri" id="okb">시작</button></div>';
+  openModal(h);
+  $('okb').onclick=function(){startSession(m)};
+}
+function startFlash(src){
+  src=src||selCards();
+  var items=buildQueue('flash',src);if(!items.length){toast('카드가 없어요');return}
+  Q={mode:'flash',items:items,i:0,flip:false,rev:false,ex:false,stats:{k:0,c:0},wrong:{},showQ:false,src:src};V={name:'sess'};render();
+}
+function buildQueue(m,src){
+  var s=S.set;
+  var cards=src||selCards();
+  var seen={};cards=cards.filter(function(c){if(seen[c.id])return false;seen[c.id]=1;return true});
+  if(m!=='flash'&&s.skipKnown)cards=cards.filter(function(c){return prog(c.id).st!=='known'});
+  if(m!=='flash'&&s.onlyConf)cards=cards.filter(function(c){return prog(c.id).st==='conf'});
+  var items=[];
+  if(m==='flash'){
+    (s.order==='rand'?shuffle(cards):cards).forEach(function(c){items.push({c:c,t:'flash'})});
+    return items;
+  }
+  ORDER.forEach(function(t){
+    if(!s.types[t])return;
+    var list=s.order==='rand'?shuffle(cards):cards;
+    list.forEach(function(c){
+      if(t==='blank'){
+        var ok=(c.b||[]).filter(function(b){return blankOf(b)});
+        if(!ok.length)return;
+        if(s.blankAll)ok.forEach(function(b){items.push({c:c,t:t,b:b})});
+        else items.push({c:c,t:t,b:s.order==='rand'?ok[Math.floor(Math.random()*ok.length)]:ok[0]});
+        return;
+      }
+      items.push({c:c,t:t});
+    });
+  });
+  return items;
+}
+function startSession(m){
+  var s=S.set;
+  var ord=document.querySelector('input[name=o_order]:checked');s.order=ord?ord.value:'seq';
+  s.skipKnown=$('o_skip').checked;s.onlyConf=$('o_conf').checked;s.rate=parseFloat($('o_rate').value)||0.9;
+  if(m!=='flash'){
+    var t={};Array.prototype.forEach.call(document.querySelectorAll('.o_t'),function(x){t[x.value]=x.checked});
+    if(!ORDER.some(function(k){return t[k]})){toast('문제 유형을 하나 이상 고르세요');return}
+    s.types=t;var ba=document.querySelector('input[name=o_ba]:checked');s.blankAll=ba&&ba.value==='all';
+  }
+  save();
+  var items=buildQueue(m);
+  if(!items.length){toast('조건에 맞는 카드가 없어요');return}
+  closeModal();
+  Q={mode:m,items:items,i:0,flip:false,rev:false,ex:false,stats:{k:0,c:0},wrong:{},showQ:false};
+  V={name:'sess'};render();enter();
+}
+function info(it){
+  var c=it.c;
+  if(it.t==='word')return {label:'단어 듣고 말하거나 쓰기',speak:c.w,hint:c.w,ans:'<div class="big">'+esc(c.w)+'</div><div style="color:var(--pri);font-weight:600">'+esc(c.p)+'</div><div>'+esc(c.d)+'</div>',plain:c.w};
+  var b=blankOf(it.b);
+  return {label:'빈칸에 알맞은 형태 쓰기',speak:'',hint:null,
+    q:esc(b.pre)+'<b>_____</b>'+esc(b.post),
+    ans:'<div class="blank">'+esc(b.pre)+'<span class="hl">'+esc(b.ans)+'</span>'+esc(b.post)+'</div><div class="mut">'+esc(c.w)+'</div>',plain:''};
+}
+function enter(){
+  if(!Q||Q.mode==='flash'||V.name!=='sess')return;
+  var it=Q.items[Q.i];if(it)say(info(it).speak);
+}
+
+/* ---------- 세션 화면 ---------- */
+function topBar(){
+  var pct=Math.round(Q.i/Q.items.length*100);
+  return '<div class="top"><button class="b sm" data-a="quit">✕ 그만</button><span class="mut sm">'+(Q.i+1)+' / '+Q.items.length+'</span>'+(Q.mode==='self'?'<button class="b sm ghost" data-a="toggleQ">'+(Q.showQ?'문제 숨기기':'문제 보기')+'</button>':Q.mode==='flash'?'<button class="tg" data-a="toggleOrder" aria-pressed="'+(S.set.order==='rand')+'">랜덤 <i class="sw'+(S.set.order==='rand'?' on':'')+'"></i></button>':'<span></span>')+'</div><div class="pg"><i style="width:'+pct+'%"></i></div>';
+}
+function renderSess(){
+  if(!Q)return;
+  var it=Q.items[Q.i];
+  if(!it)return finishSess();
+  var c=it.c,h=topBar();
+  if(Q.mode==='flash'){
+    var st=prog(c.id).st,col=st==='known'?'var(--ok)':st==='conf'?'var(--conf)':'var(--new)';
+    h+='<div class="fc" data-a="flip"><div class="sm mut"><i class="stat" style="background:'+col+';vertical-align:middle"></i> '+(st==='known'?'외움':st==='conf'?'헷갈림':'새 카드')+'</div>';
+    if(!Q.flip){h+='<div class="w">'+esc(c.w)+'</div>'+(canSpeak?'<button class="b sm" data-a="speakWord">🔊 듣기</button>':'')+'<div class="mut sm">탭: 뒤집기</div>'}
+    else{
+      h+='<div class="p">'+esc(c.p)+'</div><div class="d">'+esc(c.d)+'</div>';
+      if(Q.ex){
+        var ex=c.x;if(!ex&&c.b&&c.b[0])ex=c.b[0].s;
+        h+='<div class="x">'+(ex?esc(ex):'예문이 없어요')+'</div>';
+      }else h+='<button class="b sm" data-a="ex">예문 보기</button>';
+      h+='<div class="mut sm">탭: 다음 단어</div>';
+    }
+    h+='</div><div class="row" style="margin-top:14px"><button class="b sp" data-a="prev"'+(Q.i?'':' disabled')+'>이전</button><button class="b cf sp" data-a="conf">헷갈려요</button><button class="b ok sp" data-a="know">알아요</button></div><div class="sm mut" style="text-align:center;margin-top:8px">표시는 선택이에요. 누르면 기록하고 다음으로 넘어가요.</div>';
+  }else{
+    var f=info(it);
+    h+='<div class="fc" style="cursor:default"><span class="tag">'+f.label+'</span>';
+    if(it.t==='blank')h+='<div class="blank">'+f.q+'</div>';
+    else if(Q.mode==='self'&&Q.showQ)h+='<div class="d">'+esc(f.hint)+'</div>';
+    else h+='<div style="font-size:54px">🔊</div><div class="mut sm">듣고 스펠링·품사·뜻을 '+(Q.mode==='test'?'종이에 쓰세요':'말해 보세요')+'</div>';
+    if(Q.mode==='self'&&Q.rev)h+='<div style="border-top:1px solid var(--line);padding-top:12px;width:100%">'+f.ans+'</div>';
+    h+='</div>';
+    if(Q.mode==='test'){
+      h+='<div class="row" style="margin-top:14px"><button class="b sp" data-a="prev"'+(Q.i?'':' disabled')+'>이전</button>'+(canSpeak&&it.t!=='blank'?'<button class="b sp" data-a="replay">🔊 다시</button>':'')+'<button class="b pri sp" data-a="next">'+(Q.i===Q.items.length-1?'채점하기':'다음')+'</button></div>';
+    }else{
+      if(!Q.rev)h+='<div class="row" style="margin-top:14px">'+(canSpeak&&it.t!=='blank'?'<button class="b sp" data-a="replay">🔊 다시</button>':'')+'<button class="b pri sp" data-a="reveal">정답 보기</button></div>';
+      else h+='<div class="row" style="margin-top:14px"><button class="b cf sp" data-a="conf">헷갈려요</button><button class="b ok sp" data-a="know">알아요</button></div>';
+    }
+  }
+  app.innerHTML=h;
+}
+function advance(){
+  Q.i++;Q.flip=false;Q.rev=false;Q.ex=false;
+  if(Q.i>=Q.items.length)return finishSess();
+  render();enter();
+}
+function finishSess(){
+  if(Q.mode==='test'){V={name:'res'};render();return}
+  V={name:'done'};render();
+}
+function renderRes(){
+  var h='<div class="top"><b>채점</b><span class="mut sm">틀린 문제를 탭하세요</span></div><div>';
+  Q.items.forEach(function(it,i){
+    var f=info(it);
+    h+='<div class="res'+(Q.wrong[i]?' bad':'')+'" data-a="wrongTog" data-i="'+i+'"><div class="mark">'+(Q.wrong[i]?'✕':'')+'</div><div style="flex:1;min-width:0"><span class="tag">'+TYPES[it.t]+'</span><div style="margin-top:4px">'+f.ans.replace(/class="big"/,'style="font-size:20px;font-weight:700"')+'</div></div></div>';
+  });
+  h+='</div><div class="row" style="margin-top:14px"><button class="b pri sp" data-a="saveRes">저장하고 끝내기</button></div><div style="height:20px"></div>';
+  app.innerHTML=h;
+}
+function renderDone(){
+  var st=Q.stats;
+  app.innerHTML='<div class="top"><b>끝!</b></div><div class="fc" style="cursor:default"><div class="big">🎉</div><div>'+'한 바퀴 끝!'+((st.k||st.c)?('<br>알아요 <b>'+st.k+'</b> · 헷갈려요 <b>'+st.c+'</b>'):'')+'</div></div><div class="row" style="margin-top:14px"><button class="b sp" data-a="again">'+(Q.mode==='flash'?'한 번 더':'다시 하기')+'</button><button class="b pri sp" data-a="home">홈으로</button></div>';
+}
+
+/* ---------- 렌더/동작 ---------- */
+var app=$('app');
+function render(){
+  window.scrollTo(0,0);
+  if(V.name==='home')renderHome();
+  else if(V.name==='edit')renderEdit();
+  else if(V.name==='sess')renderSess();
+  else if(V.name==='res')renderRes();
+  else if(V.name==='done')renderDone();
+}
+function reinsert(it){
+  if((it.re||0)>=2)return;
+  var n={c:it.c,t:it.t,b:it.b,re:(it.re||0)+1};
+  var pos=Math.min(Q.i+5,Q.items.length);
+  Q.items.splice(pos,0,n);
+}
+var A={
+  closeModal:closeModal,
+  home:function(){V={name:'home'};Q=null;render()},
+  addFolder:function(){askText('폴더 이름 (예: 클래스 이름)','',function(n){S.folders.push({id:uid(),name:n,sets:[]});save();render()})},
+  folderMenu:function(d){
+    var f=S.folders.filter(function(x){return x.id===d.f})[0];
+    openModal('<h3>'+esc(f.name)+'</h3><div class="row" style="flex-direction:column;align-items:stretch"><button class="b" data-a="folderSelAll" data-f="'+f.id+'">이 폴더 세트 모두 선택/해제</button><button class="b" data-a="folderExp" data-f="'+f.id+'">이 폴더 한번에 내보내기</button><button class="b" data-a="folderRen" data-f="'+f.id+'">이름 바꾸기</button><button class="b" data-a="folderDel" data-f="'+f.id+'" style="color:var(--bad)">폴더 삭제</button><button class="b ghost" data-a="closeModal">닫기</button></div>');
+  },
+  folderSelAll:function(d){
+    var f=S.folders.filter(function(x){return x.id===d.f})[0];
+    var all=f.sets.every(function(s){return SEL[s.id]});
+    f.sets.forEach(function(s){SEL[s.id]=!all});closeModal();render();
+  },
+  folderExp:function(d){var f=S.folders.filter(function(x){return x.id===d.f})[0];if(!f.sets.length){toast('세트가 없어요');return}exportView('"'+f.name+'" 폴더 내보내기',setsExport(f.sets.map(function(s){return {f:f,s:s}})))},
+  folderRen:function(d){var f=S.folders.filter(function(x){return x.id===d.f})[0];closeModal();askText('폴더 이름',f.name,function(n){f.name=n;save();render()})},
+  folderDel:function(d){var f=S.folders.filter(function(x){return x.id===d.f})[0];closeModal();ask('"'+f.name+'" 폴더와 안의 카드셋 '+f.sets.length+'개를 삭제할까요?',function(){S.folders=S.folders.filter(function(x){return x.id!==f.id});save();render()})},
+  addSet:function(d){
+    openModal('<h3>카드셋 추가</h3><div class="row" style="flex-direction:column;align-items:stretch"><button class="b" id="aE">빈 카드셋 만들기</button><button class="b" id="aI">엑셀/붙여넣기로 가져오기</button><button class="b ghost" data-a="closeModal">닫기</button></div>');
+    $('aE').onclick=function(){closeModal();askText('카드셋 이름','',function(n){var f=S.folders.filter(function(x){return x.id===d.f})[0];var s={id:uid(),name:n,cards:[]};f.sets.push(s);save();V={name:'edit',fid:f.id,sid:s.id};render()})};
+    $('aI').onclick=function(){importOpen(d.f)};
+  },
+  setMenu:function(d){
+    var r=findSet(d.f,d.s);
+    openModal('<h3>'+esc(r.s.name)+'</h3><div class="row" style="flex-direction:column;align-items:stretch"><button class="b" data-a="editSet" data-f="'+d.f+'" data-s="'+d.s+'">카드 보기/편집</button><button class="b" data-a="setRen" data-f="'+d.f+'" data-s="'+d.s+'">이름 바꾸기</button><button class="b" data-a="setMove" data-f="'+d.f+'" data-s="'+d.s+'">다른 폴더로 이동</button><button class="b" data-a="setExp" data-f="'+d.f+'" data-s="'+d.s+'">이 세트 내보내기</button><button class="b" data-a="setReset" data-f="'+d.f+'" data-s="'+d.s+'">학습 기록 초기화</button><button class="b" data-a="setDel" data-f="'+d.f+'" data-s="'+d.s+'" style="color:var(--bad)">삭제</button><button class="b ghost" data-a="closeModal">닫기</button></div>');
+  },
+  setRen:function(d){var r=findSet(d.f,d.s);closeModal();askText('카드셋 이름',r.s.name,function(n){r.s.name=n;save();render()})},
+  setMove:function(d){
+    var r=findSet(d.f,d.s);
+    openModal('<h3>이동할 폴더</h3>'+folderSelectHtml('m_f',r.f.id)+'<input id="m_fn" class="in" placeholder="새 폴더 이름 (새 폴더를 고른 경우)"><div class="row"><span class="sp"></span><button class="b" data-a="closeModal">취소</button><button class="b pri" id="okb">이동</button></div>');
+    $('okb').onclick=function(){
+      var to=resolveFolder($('m_f').value,'m_fn');
+      r.f.sets=r.f.sets.filter(function(x){return x.id!==r.s.id});to.sets.push(r.s);save();closeModal();render();
+    };
+  },
+  setExp:function(d){var r=findSet(d.f,d.s);exportView('"'+r.s.name+'" 내보내기',setsExport([r]))},
+  setReset:function(d){var r=findSet(d.f,d.s);closeModal();ask('이 카드셋의 학습 기록을 초기화할까요?',function(){r.s.cards.forEach(function(c){delete S.prog[c.id]});save();render()})},
+  setDel:function(d){var r=findSet(d.f,d.s);closeModal();ask('"'+r.s.name+'" 카드셋(카드 '+r.s.cards.length+'장)을 삭제할까요?',function(){r.f.sets=r.f.sets.filter(function(x){return x.id!==r.s.id});delete SEL[r.s.id];save();render()})},
+  editSet:function(d){closeModal();V={name:'edit',fid:d.f,sid:d.s};render()},
+  quickFlash:function(d){var r=findSet(d.f,d.s);if(r.s)startFlash(r.s.cards.slice())},
+  cardAdd:function(){cardForm()},
+  cardEdit:function(d){var r=findSet(V.fid,V.sid);cardForm(r.s.cards.filter(function(c){return c.id===d.c})[0])},
+  cardDel:function(d){var r=findSet(V.fid,V.sid);closeModal();ask('이 카드를 삭제할까요?',function(){r.s.cards=r.s.cards.filter(function(c){return c.id!==d.c});delete S.prog[d.c];save();render()})},
+  importOpen:function(){importOpen()},
+  backupOpen:function(){
+    var n=selectedSets().length;
+    openModal('<h3>내보내기 / 백업</h3><div class="row" style="flex-direction:column;align-items:stretch"><button class="b" id="bS"'+(n?'':' disabled')+'>체크한 세트 내보내기 ('+n+'개)</button><button class="b" id="bE">모든 세트 한번에 내보내기</button><button class="b" id="bA">전체 백업 (학습 기록 포함, 이 기기용)</button><button class="b ghost" data-a="closeModal">닫기</button></div><p class="sm mut">내보내기는 카드 내용만 넘어가요. 기록은 이 기기의 브라우저에 저장돼요. 기기를 바꾸거나 브라우저 데이터를 지우면 사라질 수 있어서 가끔 전체 백업을 해 두세요.</p>');
+    $('bS').onclick=function(){exportView('선택한 세트 내보내기',setsExport(selectedSets()))};
+    $('bE').onclick=function(){var all=[];S.folders.forEach(function(f){f.sets.forEach(function(s){all.push({f:f,s:s})})});if(!all.length){toast('세트가 없어요');return}exportView('모든 세트 내보내기',setsExport(all))};
+    $('bA').onclick=function(){exportView('전체 백업',encode({v:1,type:'full',state:S}))};
+  },
+  exportSel:function(){exportView('선택한 세트 내보내기',setsExport(selectedSets()))},
+  mode:function(d){if(d.m==='flash')startFlash();else modeSetup(d.m)},
+  quit:function(){ask('그만할까요?',function(){try{speechSynthesis.cancel()}catch(e){}save();V={name:'home'};Q=null;render()})},
+  toggleQ:function(){Q.showQ=!Q.showQ;render()},
+  flip:function(){if(Q.flip){advance();return}Q.flip=true;render()},
+  toggleOrder:function(){S.set.order=S.set.order==='rand'?'seq':'rand';save();startFlash(Q&&Q.src);toast(S.set.order==='rand'?'랜덤으로 섞었어요':'순서대로 처음부터')},
+  ex:function(){Q.ex=true;render()},
+  speakWord:function(){say(Q.items[Q.i].c.w)},
+  replay:function(){say(info(Q.items[Q.i]).speak)},
+  reveal:function(){Q.rev=true;render();say(info(Q.items[Q.i]).plain)},
+  know:function(){var it=Q.items[Q.i];mark(it.c.id,true);Q.stats.k++;save();advance()},
+  conf:function(){var it=Q.items[Q.i];mark(it.c.id,false);Q.stats.c++;reinsert(it);save();advance()},
+  next:function(){advance()},
+  prev:function(){if(Q.i>0){Q.i--;Q.flip=false;Q.rev=false;Q.ex=false;render();enter()}},
+  wrongTog:function(d){Q.wrong[d.i]=!Q.wrong[d.i];render()},
+  saveRes:function(){
+    var w=0,k=0,per={};
+    Q.items.forEach(function(it,i){var bad=!!Q.wrong[i];if(per[it.c.id]===undefined)per[it.c.id]=true;if(bad)per[it.c.id]=false;bad?w++:k++});
+    Object.keys(per).forEach(function(id){mark(id,per[id])});
+    save();V={name:'home'};Q=null;render();toast('맞음 '+k+' · 틀림 '+w+' (틀린 단어는 헷갈림으로 표시했어요)');
+  },
+  again:function(){
+    var m=Q.mode,src=Q.src;Q=null;
+    var items=buildQueue(m,src);if(!items.length){V={name:'home'};render();toast('조건에 맞는 카드가 없어요');return}
+    Q={mode:m,items:items,i:0,flip:false,rev:false,ex:false,stats:{k:0,c:0},wrong:{},showQ:false,src:src};V={name:'sess'};render();enter();
+  }
+};
+document.addEventListener('click',function(e){
+  if(e.target.id==='modal'){closeModal();return}
+  var t=e.target.closest('[data-a]');if(!t)return;
+  var f=A[t.dataset.a];if(f)f(t.dataset,t);
+});
+document.addEventListener('change',function(e){
+  var id=e.target.getAttribute&&e.target.getAttribute('data-sel');
+  if(id){SEL[id]=e.target.checked;updateBar()}
+});
+if(canSpeak){try{speechSynthesis.getVoices()}catch(e){}}
+render();
+})();
+</script>
+</body>
+</html>
