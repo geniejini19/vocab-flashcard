@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" fill="#4f6df5"/>
+<rect x="110" y="120" width="260" height="190" rx="28" fill="#c9d3ff" transform="rotate(-8 240 215)"/>
+<rect x="142" y="170" width="260" height="190" rx="28" fill="#fff"/>
+<text x="272" y="300" font-family="DejaVu Sans,Arial,sans-serif" font-weight="700" font-size="120" text-anchor="middle" fill="#4f6df5">Aa</text>
+<path d="M330 400l12 26 26 12-26 12-12 26-12-26-26-12 26-12z" fill="#ffd54a" transform="translate(-20 -40) scale(.9)"/>
+</svg>
