@@ -1,129 +1,129 @@
 {
  "folders": [
   {
-   "name": "Fiction",
+   "name": "Fiction S4",
    "sets": [
     {
-     "id": "fiction-week5",
-     "name": "Week 5",
+     "id": "s4-week7",
+     "name": "Week 7",
      "cards": [
       {
-       "w": "ripe",
+       "w": "enormous",
        "p": "adjective",
-       "d": "wholly developed, especially of fruit ready to be eaten",
+       "d": "huge; big",
        "x": "",
        "b": [
         {
-         "s": "This mango is riper than that one.",
-         "a": "riper"
+         "s": "I ordered salmon online, but when it arrived I realized I'd ordered an enormous box of it! I had 30kg of fish to eat!",
+         "a": "enormous"
         }
        ]
       },
       {
-       "w": "sprightly",
+       "w": "yearn",
+       "p": "verb",
+       "d": "to wish for",
+       "x": "",
+       "b": [
+        {
+         "s": "The cat yearned for attention, rubbing up against her leg and meowing.",
+         "a": "yearned"
+        }
+       ]
+      },
+      {
+       "w": "fine",
        "p": "adjective",
-       "d": "energetic and in good health (normally used for old people)",
+       "d": "excellent, or of very good quality",
        "x": "",
        "b": [
         {
-         "s": "She looks sprightlier than her sister.",
-         "a": "sprightlier"
+         "s": "The king wore a fine purple robe made of animal fur, diamonds and rubies. It looked very expensive.",
+         "a": "fine"
         }
        ]
       },
       {
-       "w": "achieve",
-       "p": "verb",
-       "d": "to do something difficult",
-       "x": "",
-       "b": [
-        {
-         "s": "She achieved her goal after years of hard work.",
-         "a": "achieved"
-        }
-       ]
-      },
-      {
-       "w": "vibrate",
-       "p": "verb",
-       "d": "to shake quickly",
-       "x": "",
-       "b": [
-        {
-         "s": "My phone vibrates when a message comes in.",
-         "a": "vibrates"
-        }
-       ]
-      },
-      {
-       "w": "stir",
-       "p": "verb",
-       "d": "to mix a liquid gently",
-       "x": "",
-       "b": [
-        {
-         "s": "He stirred the soup with a wooden spoon.",
-         "a": "stirred"
-        }
-       ]
-      },
-      {
-       "w": "kettle",
+       "w": "madman",
        "p": "noun",
-       "d": "a pot used to boil water",
+       "d": "a crazy person",
        "x": "",
        "b": [
         {
-         "s": "There are two kettles in the kitchen.",
-         "a": "kettles"
+         "s": "Watch out for Big Steve, he's a madman and thinks he's an alien!",
+         "a": "madman"
         }
        ]
       },
       {
-       "w": "dump",
+       "w": "property",
        "p": "noun",
-       "d": "a place that is full of trash, like a landfill",
+       "d": "objects that belong to someone",
        "x": "",
        "b": [
         {
-         "s": "We took the old sofa to the dump.",
-         "a": "dump"
+         "s": "The fire caused serious damage to his property.",
+         "a": "property"
         }
        ]
       },
       {
-       "w": "dam",
+       "w": "fishmonger",
        "p": "noun",
-       "d": "a huge wall that holds water back",
+       "d": "a person who sells fish",
        "x": "",
        "b": [
         {
-         "s": "Many dams were built along the river.",
-         "a": "dams"
+         "s": "There is a fishmonger near my house, where my mom buys oysters and tuna.",
+         "a": "fishmonger"
         }
        ]
       },
       {
-       "w": "ahead",
+       "w": "sardine",
+       "p": "noun",
+       "d": "a small fish",
+       "x": "",
+       "b": [
+        {
+         "s": "My dad loves to eat cheese and sardines every day. His breath smells terrible!",
+         "a": "sardines"
+        }
+       ]
+      },
+      {
+       "w": "perish",
+       "p": "verb",
+       "d": "to die",
+       "x": "",
+       "b": [
+        {
+         "s": "The poor plant perished after a few weeks without being watered. Oops!",
+         "a": "perished"
+        }
+       ]
+      },
+      {
+       "w": "unbelievable",
        "p": "adjective",
-       "d": "in front",
+       "d": "shocking or hard to believe",
        "x": "",
        "b": [
         {
-         "s": "Look at the road ahead.",
-         "a": "ahead"
+         "s": "I find it completely unbelievable that you saw a unicorn in the mall!",
+         "a": "unbelievable"
         }
        ]
       },
       {
-       "w": "tablecloth",
-       "p": "noun",
-       "d": "a large piece of cloth, used to cover a table",
+       "w": "filthy",
+       "p": "adjective",
+       "d": "very dirty",
        "x": "",
        "b": [
         {
-         "s": "She spread a clean tablecloth on the table.",
-         "a": "tablecloth"
+         "s": "After we explored the muddy forest, our boots were filthy and covered in muck.",
+         "a": "filthy"
         }
        ]
       }
@@ -134,38 +134,26 @@
      "name": "Week 6",
      "cards": [
       {
-       "w": "can't stand",
-       "p": "phrase",
-       "d": "to hate something, or someone",
-       "x": "",
-       "b": [
-        {
-         "s": "He couldn't stand the noise.",
-         "a": "couldn't stand"
-        }
-       ]
-      },
-      {
        "w": "see red",
        "p": "phrase",
        "d": "to be angry",
        "x": "",
        "b": [
         {
-         "s": "He saw red when he heard the lie.",
+         "s": "Francis saw red after being shouted at for something that wasn't his fault. He was so angry he could explode!",
          "a": "saw red"
         }
        ]
       },
       {
-       "w": "whisker",
-       "p": "noun",
-       "d": "hairs growing on the face, like a cat or tiger",
+       "w": "can't stand",
+       "p": "phrase",
+       "d": "to hate something, or someone",
        "x": "",
        "b": [
         {
-         "s": "The cat's whiskers twitched.",
-         "a": "whiskers"
+         "s": "URGH! I can't stand Marcus! He always says horrible things and never thinks of anybody else.",
+         "a": "can't stand"
         }
        ]
       },
@@ -176,20 +164,20 @@
        "x": "",
        "b": [
         {
-         "s": "His beard felt bristly against my cheek.",
+         "s": "The little dog's fur was short and bristly.",
          "a": "bristly"
         }
        ]
       },
       {
-       "w": "flap",
-       "p": "verb",
-       "d": "to wave something, such as a wing, to fly",
+       "w": "whisker",
+       "p": "noun",
+       "d": "hairs growing on the face, like a cat or tiger",
        "x": "",
        "b": [
         {
-         "s": "The bird flapped its wings.",
-         "a": "flapped"
+         "s": "Most cats have long whiskers near their mouths, to help them balance and see how tight places are.",
+         "a": "whiskers"
         }
        ]
       },
@@ -200,20 +188,20 @@
        "x": "",
        "b": [
         {
-         "s": "There were three slugs in the garden.",
+         "s": "It's been raining a lot, so there are lots of slugs in my garden. They keep eating my lettuce!",
          "a": "slugs"
         }
        ]
       },
       {
-       "w": "disgusting",
-       "p": "adjective",
-       "d": "horrible or gross",
+       "w": "flap",
+       "p": "verb",
+       "d": "to wave something, such as a wing, to fly",
        "x": "",
        "b": [
         {
-         "s": "The milk smelled disgusting.",
-         "a": "disgusting"
+         "s": "The pigeon flapped its wings and flew into the sky when the dog ran at it.",
+         "a": "flapped"
         }
        ]
       },
@@ -224,20 +212,20 @@
        "x": "",
        "b": [
         {
-         "s": "He smashed the plate on the floor.",
+         "s": "Steve accidentally smashed the window when he threw the ball. He was going to be in a lot of trouble.",
          "a": "smashed"
         }
        ]
       },
       {
-       "w": "peep",
-       "p": "verb",
-       "d": "to look secretly at something",
+       "w": "disgusting",
+       "p": "adjective",
+       "d": "horrible or gross",
        "x": "",
        "b": [
         {
-         "s": "She peeped through the keyhole.",
-         "a": "peeped"
+         "s": "I didn't follow the recipe, so the cake tasted disgusting. I've never eaten something so gross.",
+         "a": "disgusting"
         }
        ]
       },
@@ -248,8 +236,524 @@
        "x": "",
        "b": [
         {
-         "s": "I ate two biscuits with my tea.",
+         "s": "We baked tasty biscuits over the weekend. They were similar to cookies, but without the chocolate chips!",
          "a": "biscuits"
+        }
+       ]
+      },
+      {
+       "w": "peep",
+       "p": "verb",
+       "d": "to look secretly at something",
+       "x": "",
+       "b": [
+        {
+         "s": "I caught the student next to me trying to secretly peep at my test answers.",
+         "a": "peep"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fiction-week5",
+     "name": "Week 5",
+     "cards": [
+      {
+       "w": "sprightly",
+       "p": "adjective",
+       "d": "energetic and in good health (normally used for old people)",
+       "x": "",
+       "b": [
+        {
+         "s": "My grandfather is very sprightly. He has so much energy!",
+         "a": "sprightly"
+        }
+       ]
+      },
+      {
+       "w": "ripe",
+       "p": "adjective",
+       "d": "fully developed, especially of fruit ready to be eaten",
+       "x": "",
+       "b": [
+        {
+         "s": "The bananas were ripe and ready to eat.",
+         "a": "ripe"
+        }
+       ]
+      },
+      {
+       "w": "vibrate",
+       "p": "verb",
+       "d": "to shake quickly",
+       "x": "",
+       "b": [
+        {
+         "s": "The ground began to shake and vibrate violently as the earthquake rumbled.",
+         "a": "vibrate"
+        }
+       ]
+      },
+      {
+       "w": "achieve",
+       "p": "verb",
+       "d": "to do something difficult",
+       "x": "",
+       "b": [
+        {
+         "s": "The students worked hard, and were able to achieve high scores on their tests.",
+         "a": "achieve"
+        }
+       ]
+      },
+      {
+       "w": "kettle",
+       "p": "noun",
+       "d": "a pot used to boil water",
+       "x": "",
+       "b": [
+        {
+         "s": "We boiled water in the kettle so we could make tea.",
+         "a": "kettle"
+        }
+       ]
+      },
+      {
+       "w": "stir",
+       "p": "verb",
+       "d": "to mix a liquid gently",
+       "x": "",
+       "b": [
+        {
+         "s": "The old lady stirred milk into her tea, turning it a nice gold color.",
+         "a": "stirred"
+        }
+       ]
+      },
+      {
+       "w": "dam",
+       "p": "noun",
+       "d": "a huge wall that holds water back",
+       "x": "",
+       "b": [
+        {
+         "s": "The dam was built to make sure that the river didn't flood the village when it rained.",
+         "a": "dam"
+        }
+       ]
+      },
+      {
+       "w": "dump",
+       "p": "noun",
+       "d": "a place that is full of trash, like a landfill",
+       "x": "",
+       "b": [
+        {
+         "s": "We took our old clothes and shoes to the dump because we had no space for them at home.",
+         "a": "dump"
+        }
+       ]
+      },
+      {
+       "w": "tablecloth",
+       "p": "noun",
+       "d": "a large piece of cloth, used to cover a table",
+       "x": "",
+       "b": [
+        {
+         "s": "The baby spat his food all over the tablecloth, so it needed to be washed.",
+         "a": "tablecloth"
+        }
+       ]
+      },
+      {
+       "w": "ahead",
+       "p": "adjective",
+       "d": "in front",
+       "x": "",
+       "b": [
+        {
+         "s": "After 3 hours of driving in the car, through mountains and forests, we turned a corner and we could see the beach up ahead.",
+         "a": "ahead"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s4-week3",
+     "name": "Week 3",
+     "cards": [
+      {
+       "w": "crave",
+       "p": "verb",
+       "d": "to want something very much",
+       "x": "",
+       "b": [
+        {
+         "s": "Ellie craved an ice cream after being outside in the hot, dry sun all day. Her brother wanted one too.",
+         "a": "craved"
+        }
+       ]
+      },
+      {
+       "w": "vital",
+       "p": "adjective",
+       "d": "needed",
+       "x": "",
+       "b": [
+        {
+         "s": "It is vital to follow the instructions when building furniture, otherwise it won't fit together properly.",
+         "a": "vital"
+        }
+       ]
+      },
+      {
+       "w": "pinched",
+       "p": "adjective",
+       "d": "thin and sickly looking (usually to talk about faces)",
+       "x": "",
+       "b": [
+        {
+         "s": "Danny's face looks pretty pinched and tired after his sickness. It must have been horrible.",
+         "a": "pinched"
+        }
+       ]
+      },
+      {
+       "w": "starving",
+       "p": "adjective",
+       "d": "needing to eat",
+       "x": "",
+       "b": [
+        {
+         "s": "That poor dog must be starving. Look at how thin and skinny he is.",
+         "a": "starving"
+        }
+       ]
+      },
+      {
+       "w": "curb",
+       "p": "noun",
+       "d": "the edge of the sidewalk at the side of the road",
+       "x": "",
+       "b": [
+        {
+         "s": "She parked her car next to the curb and hurried into the store.",
+         "a": "curb"
+        }
+       ]
+      },
+      {
+       "w": "wrestle",
+       "p": "verb",
+       "d": "to fight with someone by holding them or pushing them to the ground",
+       "x": "",
+       "b": [
+        {
+         "s": "The two bear cubs playfully wrestled and fought with each other before being scolded by their mother.",
+         "a": "wrestled"
+        }
+       ]
+      },
+      {
+       "w": "bulge",
+       "p": "verb",
+       "d": "to become larger, rounder and fuller than before",
+       "x": "",
+       "b": [
+        {
+         "s": "My stomach bulged after I ate three whole pizzas.",
+         "a": "bulged"
+        }
+       ]
+      },
+      {
+       "w": "gutter",
+       "p": "noun",
+       "d": "the edge of a road where water flows away",
+       "x": "",
+       "b": [
+        {
+         "s": "The leaves clogged the gutter, causing rainwater to overflow onto the sidewalk.",
+         "a": "gutter"
+        }
+       ]
+      },
+      {
+       "w": "document",
+       "p": "noun",
+       "d": "a piece of paper with official information on it",
+       "x": "",
+       "b": [
+        {
+         "s": "Please print and sign this document. It has important information for the business.",
+         "a": "document"
+        }
+       ]
+      },
+      {
+       "w": "thump",
+       "p": "verb",
+       "d": "to beat really hard (of a heart)",
+       "x": "",
+       "b": [
+        {
+         "s": "Andy's heart thumped in his chest as he opened the letter. What would it say?",
+         "a": "thumped"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s4-week2",
+     "name": "Week 2",
+     "cards": [
+      {
+       "w": "entertain",
+       "p": "verb",
+       "d": "to make people have fun",
+       "x": "",
+       "b": [
+        {
+         "s": "The clown couldn't entertain the queen, so she ordered him to be imprisoned in the dungeon.",
+         "a": "entertain"
+        }
+       ]
+      },
+      {
+       "w": "meadow",
+       "p": "noun",
+       "d": "a field of grass, often with flowers",
+       "x": "",
+       "b": [
+        {
+         "s": "Let's have a picnic in the meadow. We can relax and watch the butterflies in the field.",
+         "a": "meadow"
+        }
+       ]
+      },
+      {
+       "w": "personally",
+       "p": "adverb",
+       "d": "done or felt by you and not someone else",
+       "x": "",
+       "b": [
+        {
+         "s": "Personally, I enjoy doing my homework, but my classmates hate it.",
+         "a": "Personally"
+        }
+       ]
+      },
+      {
+       "w": "headline",
+       "p": "noun",
+       "d": "the title of a news story",
+       "x": "",
+       "b": [
+        {
+         "s": "The headlines today are all about that terrible accident. Have you been reading the news?",
+         "a": "headlines"
+        }
+       ]
+      },
+      {
+       "w": "repulsive",
+       "p": "adjective",
+       "d": "extremely disgusting, especially to look at",
+       "x": "",
+       "b": [
+        {
+         "s": "I'm sorry, but that bathroom smells repulsive! I'm going to be sick!",
+         "a": "repulsive"
+        }
+       ]
+      },
+      {
+       "w": "currant",
+       "p": "noun",
+       "d": "a small, black fruit, like a berry",
+       "x": "",
+       "b": [
+        {
+         "s": "Eurgh! I hate currants in my cake. Please, next time can we use fresh berries instead?",
+         "a": "currants"
+        }
+       ]
+      },
+      {
+       "w": "suspense",
+       "p": "noun",
+       "d": "the feeling of excitement when you are waiting for something to happen",
+       "x": "",
+       "b": [
+        {
+         "s": "The suspense is killing me! I can't wait to know what happens at the end of the episode.",
+         "a": "suspense"
+        }
+       ]
+      },
+      {
+       "w": "shell",
+       "p": "verb",
+       "d": "to remove the outer layer from nuts, peas, etc.",
+       "x": "",
+       "b": [
+        {
+         "s": "It took hours to shell all of the walnuts for the walnut bread. My fingers were sore as well.",
+         "a": "shell"
+        }
+       ]
+      },
+      {
+       "w": "soften",
+       "p": "verb",
+       "d": "to become softer or to make something soft",
+       "x": "",
+       "b": [
+        {
+         "s": "After sitting in the sun, the hard ice cream began to soften so we could scoop it.",
+         "a": "soften"
+        }
+       ]
+      },
+      {
+       "w": "afford",
+       "p": "verb",
+       "d": "to have enough money to buy something or enough time to do something",
+       "x": "",
+       "b": [
+        {
+         "s": "I can't afford that vacation. It's far too expensive!",
+         "a": "afford"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s4-week1",
+     "name": "Week 1",
+     "cards": [
+      {
+       "w": "long for",
+       "p": "verb",
+       "d": "to want something very much",
+       "x": "",
+       "b": [
+        {
+         "s": "I long for the day when I can eat ice cream in the sun again. I want the weather to be warmer.",
+         "a": "long for"
+        }
+       ]
+      },
+      {
+       "w": "satisfy",
+       "p": "verb",
+       "d": "to please someone by giving them what they want or need",
+       "x": "",
+       "b": [
+        {
+         "s": "I worked hard to satisfy my teacher, but she wasn't pleased with my homework. She knew I rushed it and didn't try hard.",
+         "a": "satisfy"
+        }
+       ]
+      },
+      {
+       "w": "gradually",
+       "p": "adverb",
+       "d": "slowly over a period of time",
+       "x": "",
+       "b": [
+        {
+         "s": "Gradually, Annie got better at math. She studied hard and made slow but steady progress.",
+         "a": "Gradually"
+        }
+       ]
+      },
+      {
+       "w": "slab",
+       "p": "noun",
+       "d": "a thick, flat piece of something, especially stone",
+       "x": "",
+       "b": [
+        {
+         "s": "The builders laid down several huge slabs of stone to build the new sidewalk.",
+         "a": "slabs"
+        }
+       ]
+      },
+      {
+       "w": "dotty",
+       "p": "adjective",
+       "d": "slightly crazy",
+       "x": "",
+       "b": [
+        {
+         "s": "Be careful, that cat's a bit dotty. He might scratch you or lick you. You never know what he'll do!",
+         "a": "dotty"
+        }
+       ]
+      },
+      {
+       "w": "boldly",
+       "p": "adverb",
+       "d": "in a brave way",
+       "x": "",
+       "b": [
+        {
+         "s": "I stepped onto the stage boldly. I was ready for my performance, and wasn't scared at all.",
+         "a": "boldly"
+        }
+       ]
+      },
+      {
+       "w": "colossal",
+       "p": "adjective",
+       "d": "extremely large",
+       "x": "",
+       "b": [
+        {
+         "s": "That whale is colossal! I've never seen an animal that big before.",
+         "a": "colossal"
+        }
+       ]
+      },
+      {
+       "w": "pull someone's leg",
+       "p": "idiom",
+       "d": "to tease, fool, joke, or trick someone",
+       "x": "",
+       "b": [
+        {
+         "s": "Billy was very mischievous to his sister, he loved to pull pranks and pull her leg.",
+         "a": "pull her leg"
+        }
+       ]
+      },
+      {
+       "w": "up one's sleeve",
+       "p": "idiom",
+       "d": "to have a plan or advantage kept in secret to be used when needed",
+       "x": "",
+       "b": [
+        {
+         "s": "The cunning girl always had a secret plan up her sleeve to defeat her opponents.",
+         "a": "up her sleeve"
+        }
+       ]
+      },
+      {
+       "w": "feverishly",
+       "p": "adverb",
+       "d": "in a confused way; to feel sickly",
+       "x": "",
+       "b": [
+        {
+         "s": "Steve dreamed feverishly. He had strange, confusing dreams and woke up feeling sick.",
+         "a": "feverishly"
         }
        ]
       }
