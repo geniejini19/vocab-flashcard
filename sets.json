@@ -1,0 +1,261 @@
+{
+ "folders": [
+  {
+   "name": "Fiction",
+   "sets": [
+    {
+     "id": "fiction-week5",
+     "name": "Week 5",
+     "cards": [
+      {
+       "w": "ripe",
+       "p": "adjective",
+       "d": "wholly developed, especially of fruit ready to be eaten",
+       "x": "",
+       "b": [
+        {
+         "s": "This mango is riper than that one.",
+         "a": "riper"
+        }
+       ]
+      },
+      {
+       "w": "sprightly",
+       "p": "adjective",
+       "d": "energetic and in good health (normally used for old people)",
+       "x": "",
+       "b": [
+        {
+         "s": "She looks sprightlier than her sister.",
+         "a": "sprightlier"
+        }
+       ]
+      },
+      {
+       "w": "achieve",
+       "p": "verb",
+       "d": "to do something difficult",
+       "x": "",
+       "b": [
+        {
+         "s": "She achieved her goal after years of hard work.",
+         "a": "achieved"
+        }
+       ]
+      },
+      {
+       "w": "vibrate",
+       "p": "verb",
+       "d": "to shake quickly",
+       "x": "",
+       "b": [
+        {
+         "s": "My phone vibrates when a message comes in.",
+         "a": "vibrates"
+        }
+       ]
+      },
+      {
+       "w": "stir",
+       "p": "verb",
+       "d": "to mix a liquid gently",
+       "x": "",
+       "b": [
+        {
+         "s": "He stirred the soup with a wooden spoon.",
+         "a": "stirred"
+        }
+       ]
+      },
+      {
+       "w": "kettle",
+       "p": "noun",
+       "d": "a pot used to boil water",
+       "x": "",
+       "b": [
+        {
+         "s": "There are two kettles in the kitchen.",
+         "a": "kettles"
+        }
+       ]
+      },
+      {
+       "w": "dump",
+       "p": "noun",
+       "d": "a place that is full of trash, like a landfill",
+       "x": "",
+       "b": [
+        {
+         "s": "We took the old sofa to the dump.",
+         "a": "dump"
+        }
+       ]
+      },
+      {
+       "w": "dam",
+       "p": "noun",
+       "d": "a huge wall that holds water back",
+       "x": "",
+       "b": [
+        {
+         "s": "Many dams were built along the river.",
+         "a": "dams"
+        }
+       ]
+      },
+      {
+       "w": "ahead",
+       "p": "adjective",
+       "d": "in front",
+       "x": "",
+       "b": [
+        {
+         "s": "Look at the road ahead.",
+         "a": "ahead"
+        }
+       ]
+      },
+      {
+       "w": "tablecloth",
+       "p": "noun",
+       "d": "a large piece of cloth, used to cover a table",
+       "x": "",
+       "b": [
+        {
+         "s": "She spread a clean tablecloth on the table.",
+         "a": "tablecloth"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fiction-week6",
+     "name": "Week 6",
+     "cards": [
+      {
+       "w": "can't stand",
+       "p": "phrase",
+       "d": "to hate something, or someone",
+       "x": "",
+       "b": [
+        {
+         "s": "He couldn't stand the noise.",
+         "a": "couldn't stand"
+        }
+       ]
+      },
+      {
+       "w": "see red",
+       "p": "phrase",
+       "d": "to be angry",
+       "x": "",
+       "b": [
+        {
+         "s": "He saw red when he heard the lie.",
+         "a": "saw red"
+        }
+       ]
+      },
+      {
+       "w": "whisker",
+       "p": "noun",
+       "d": "hairs growing on the face, like a cat or tiger",
+       "x": "",
+       "b": [
+        {
+         "s": "The cat's whiskers twitched.",
+         "a": "whiskers"
+        }
+       ]
+      },
+      {
+       "w": "bristly",
+       "p": "adjective",
+       "d": "with short, sharp hairs",
+       "x": "",
+       "b": [
+        {
+         "s": "His beard felt bristly against my cheek.",
+         "a": "bristly"
+        }
+       ]
+      },
+      {
+       "w": "flap",
+       "p": "verb",
+       "d": "to wave something, such as a wing, to fly",
+       "x": "",
+       "b": [
+        {
+         "s": "The bird flapped its wings.",
+         "a": "flapped"
+        }
+       ]
+      },
+      {
+       "w": "slug",
+       "p": "noun",
+       "d": "a snail with no shell",
+       "x": "",
+       "b": [
+        {
+         "s": "There were three slugs in the garden.",
+         "a": "slugs"
+        }
+       ]
+      },
+      {
+       "w": "disgusting",
+       "p": "adjective",
+       "d": "horrible or gross",
+       "x": "",
+       "b": [
+        {
+         "s": "The milk smelled disgusting.",
+         "a": "disgusting"
+        }
+       ]
+      },
+      {
+       "w": "smash",
+       "p": "verb",
+       "d": "to break something",
+       "x": "",
+       "b": [
+        {
+         "s": "He smashed the plate on the floor.",
+         "a": "smashed"
+        }
+       ]
+      },
+      {
+       "w": "peep",
+       "p": "verb",
+       "d": "to look secretly at something",
+       "x": "",
+       "b": [
+        {
+         "s": "She peeped through the keyhole.",
+         "a": "peeped"
+        }
+       ]
+      },
+      {
+       "w": "biscuit",
+       "p": "noun",
+       "d": "a thin cookie that is usually sweet",
+       "x": "",
+       "b": [
+        {
+         "s": "I ate two biscuits with my tea.",
+         "a": "biscuits"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

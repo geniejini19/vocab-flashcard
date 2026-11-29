@@ -60,6 +60,7 @@ label.l{display:block;font-size:13px;color:var(--mut);margin-top:6px}
 .sw{position:relative;width:44px;height:26px;border-radius:13px;background:var(--line);transition:background .2s;display:inline-block}
 .sw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}
 .sw.on{background:var(--ok)}.sw.on::after{left:21px}
+.ft{display:flex;gap:6px;align-items:center;flex:1;min-width:0;cursor:pointer}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%}
 #toast.on{opacity:1}
 .pg{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
@@ -88,45 +89,12 @@ function toast(m){var t=$('toast');t.textContent=m;t.className='on';clearTimeout
 function load(){try{var r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return null}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function defaults(){
-  S.folders=S.folders||[];S.prog=S.prog||{};
+  S.folders=S.folders||[];S.prog=S.prog||{};S.hidden=S.hidden||{};
   var d={order:'seq',skipKnown:false,onlyConf:false,types:{word:true,blank:true},blankAll:false,rate:0.9,showQ:false};
   S.set=S.set||{};for(var k in d)if(S.set[k]===undefined)S.set[k]=d[k];
   if(!S.set.types||S.set.types.word===undefined)S.set.types={word:true,blank:true};
 }
-var SEED={
- 'Week 5':[
-  ['ripe','adjective','wholly developed, especially of fruit ready to be eaten',[['This mango is riper than that one.','riper']]],
-  ['sprightly','adjective','energetic and in good health (normally used for old people)',[['She looks sprightlier than her sister.','sprightlier']]],
-  ['achieve','verb','to do something difficult',[['She achieved her goal after years of hard work.','achieved']]],
-  ['vibrate','verb','to shake quickly',[['My phone vibrates when a message comes in.','vibrates']]],
-  ['stir','verb','to mix a liquid gently',[['He stirred the soup with a wooden spoon.','stirred']]],
-  ['kettle','noun','a pot used to boil water',[['There are two kettles in the kitchen.','kettles']]],
-  ['dump','noun','a place that is full of trash, like a landfill',[['We took the old sofa to the dump.','dump']]],
-  ['dam','noun','a huge wall that holds water back',[['Many dams were built along the river.','dams']]],
-  ['ahead','adjective','in front',[['Look at the road ahead.','ahead']]],
-  ['tablecloth','noun','a large piece of cloth, used to cover a table',[['She spread a clean tablecloth on the table.','tablecloth']]]
- ],
- 'Week 6':[
-  ["can't stand",'phrase','to hate something, or someone',[["He couldn't stand the noise.","couldn't stand"]]],
-  ['see red','phrase','to be angry',[['He saw red when he heard the lie.','saw red']]],
-  ['whisker','noun','hairs growing on the face, like a cat or tiger',[["The cat's whiskers twitched.",'whiskers']]],
-  ['bristly','adjective','with short, sharp hairs',[['His beard felt bristly against my cheek.','bristly']]],
-  ['flap','verb','to wave something, such as a wing, to fly',[['The bird flapped its wings.','flapped']]],
-  ['slug','noun','a snail with no shell',[['There were three slugs in the garden.','slugs']]],
-  ['disgusting','adjective','horrible or gross',[['The milk smelled disgusting.','disgusting']]],
-  ['smash','verb','to break something',[['He smashed the plate on the floor.','smashed']]],
-  ['peep','verb','to look secretly at something',[['She peeped through the keyhole.','peeped']]],
-  ['biscuit','noun','a thin cookie that is usually sweet',[['I ate two biscuits with my tea.','biscuits']]]
- ]
-};
-function seed(){
-  var sets=[];
-  Object.keys(SEED).forEach(function(n){
-    sets.push({id:uid(),name:n,cards:SEED[n].map(function(r){return {id:uid(),w:r[0],p:r[1],d:r[2],x:'',b:r[3].map(function(b){return {s:b[0],a:b[1]}})}})});
-  });
-  return {folders:[{id:uid(),name:'Fiction',sets:sets}],prog:{},set:{}};
-}
-S=load();if(!S){S=seed();}defaults();save();
+S=load()||{folders:[],prog:{},set:{}};defaults();save();
 
 /* ---------- 진행 기록 ---------- */
 function prog(id){return S.prog[id]||{st:'new',streak:0,seen:0,wrong:0,last:0}}
@@ -176,9 +144,10 @@ function renderHome(){
   var h='<div class="top"><h1>단어장</h1><div class="row"><button class="b sm" data-a="addFolder">+ 폴더</button><button class="b sm" data-a="importOpen">가져오기</button><button class="b sm" data-a="backupOpen">⋯</button></div></div>';
   if(!S.folders.length)h+='<p class="mut">폴더를 만들거나 가져오기로 시작하세요.</p>';
   S.folders.forEach(function(f){
-    h+='<section class="fol"><div class="fh"><b>'+esc(f.name)+'</b><span class="mut sm">'+f.sets.length+'세트</span><span class="sp"></span><button class="b sm" data-a="addSet" data-f="'+f.id+'">+ 세트</button><button class="b sm ghost" data-a="folderMenu" data-f="'+f.id+'">⋯</button></div>';
-    if(!f.sets.length)h+='<div class="mut sm" style="padding:8px 0">세트가 없어요.</div>';
-    f.sets.forEach(function(s){
+    var nsel=f.sets.filter(function(s){return SEL[s.id]}).length;
+    h+='<section class="fol"><div class="fh"><div class="ft" data-a="folderTog" data-f="'+f.id+'"><span>'+(f.col?'▸':'▾')+'</span><b>'+esc(f.name)+'</b><span class="mut sm">'+f.sets.length+'세트'+(f.col&&nsel?' · 선택 '+nsel:'')+'</span></div><button class="b sm" data-a="addSet" data-f="'+f.id+'">+ 세트</button><button class="b sm ghost" data-a="folderMenu" data-f="'+f.id+'">⋯</button></div>';
+    if(!f.sets.length&&!f.col)h+='<div class="mut sm" style="padding:8px 0">세트가 없어요.</div>';
+    if(!f.col)f.sets.forEach(function(s){
       var d=counts(s.cards);
       h+='<div class="set"><input type="checkbox" class="cb" data-sel="'+s.id+'"'+(SEL[s.id]?' checked':'')+'><div class="si" data-a="quickFlash" data-f="'+f.id+'" data-s="'+s.id+'"><div class="sn">'+esc(s.name)+'</div><div class="mut sm">'+s.cards.length+'장 <i class="dt ok"></i>'+d.k+' <i class="dt cf"></i>'+d.c+' <i class="dt nw"></i>'+d.n+'</div></div><button class="b sm ghost" data-a="setMenu" data-f="'+f.id+'" data-s="'+s.id+'">⋯</button></div>';
     });
@@ -506,6 +475,7 @@ var A={
     var f=S.folders.filter(function(x){return x.id===d.f})[0];
     openModal('<h3>'+esc(f.name)+'</h3><div class="row" style="flex-direction:column;align-items:stretch"><button class="b" data-a="folderSelAll" data-f="'+f.id+'">이 폴더 세트 모두 선택/해제</button><button class="b" data-a="folderExp" data-f="'+f.id+'">이 폴더 한번에 내보내기</button><button class="b" data-a="folderRen" data-f="'+f.id+'">이름 바꾸기</button><button class="b" data-a="folderDel" data-f="'+f.id+'" style="color:var(--bad)">폴더 삭제</button><button class="b ghost" data-a="closeModal">닫기</button></div>');
   },
+  folderTog:function(d){var f=S.folders.filter(function(x){return x.id===d.f})[0];f.col=!f.col;save();var y=window.scrollY;renderHome();window.scrollTo(0,y)},
   folderSelAll:function(d){
     var f=S.folders.filter(function(x){return x.id===d.f})[0];
     var all=f.sets.every(function(s){return SEL[s.id]});
@@ -513,7 +483,7 @@ var A={
   },
   folderExp:function(d){var f=S.folders.filter(function(x){return x.id===d.f})[0];if(!f.sets.length){toast('세트가 없어요');return}exportView('"'+f.name+'" 폴더 내보내기',setsExport(f.sets.map(function(s){return {f:f,s:s}})))},
   folderRen:function(d){var f=S.folders.filter(function(x){return x.id===d.f})[0];closeModal();askText('폴더 이름',f.name,function(n){f.name=n;save();render()})},
-  folderDel:function(d){var f=S.folders.filter(function(x){return x.id===d.f})[0];closeModal();ask('"'+f.name+'" 폴더와 안의 카드셋 '+f.sets.length+'개를 삭제할까요?',function(){S.folders=S.folders.filter(function(x){return x.id!==f.id});save();render()})},
+  folderDel:function(d){var f=S.folders.filter(function(x){return x.id===d.f})[0];closeModal();ask('"'+f.name+'" 폴더와 안의 카드셋 '+f.sets.length+'개를 삭제할까요? (이 기기에서 다시 나타나지 않아요)',function(){f.sets.forEach(function(s){if(s.sid)S.hidden[s.sid]=1});S.folders=S.folders.filter(function(x){return x.id!==f.id});save();render()})},
   addSet:function(d){
     openModal('<h3>카드셋 추가</h3><div class="row" style="flex-direction:column;align-items:stretch"><button class="b" id="aE">빈 카드셋 만들기</button><button class="b" id="aI">엑셀/붙여넣기로 가져오기</button><button class="b ghost" data-a="closeModal">닫기</button></div>');
     $('aE').onclick=function(){closeModal();askText('카드셋 이름','',function(n){var f=S.folders.filter(function(x){return x.id===d.f})[0];var s={id:uid(),name:n,cards:[]};f.sets.push(s);save();V={name:'edit',fid:f.id,sid:s.id};render()})};
@@ -534,7 +504,7 @@ var A={
   },
   setExp:function(d){var r=findSet(d.f,d.s);exportView('"'+r.s.name+'" 내보내기',setsExport([r]))},
   setReset:function(d){var r=findSet(d.f,d.s);closeModal();ask('이 카드셋의 학습 기록을 초기화할까요?',function(){r.s.cards.forEach(function(c){delete S.prog[c.id]});save();render()})},
-  setDel:function(d){var r=findSet(d.f,d.s);closeModal();ask('"'+r.s.name+'" 카드셋(카드 '+r.s.cards.length+'장)을 삭제할까요?',function(){r.f.sets=r.f.sets.filter(function(x){return x.id!==r.s.id});delete SEL[r.s.id];save();render()})},
+  setDel:function(d){var r=findSet(d.f,d.s);closeModal();ask('"'+r.s.name+'" 카드셋(카드 '+r.s.cards.length+'장)을 삭제할까요? (이 기기에서 다시 나타나지 않아요)',function(){if(r.s.sid)S.hidden[r.s.sid]=1;r.f.sets=r.f.sets.filter(function(x){return x.id!==r.s.id});delete SEL[r.s.id];save();render()})},
   editSet:function(d){closeModal();V={name:'edit',fid:d.f,sid:d.s};render()},
   quickFlash:function(d){var r=findSet(d.f,d.s);if(r.s)startFlash(r.s.cards.slice())},
   cardAdd:function(){cardForm()},
@@ -584,8 +554,41 @@ document.addEventListener('change',function(e){
   var id=e.target.getAttribute&&e.target.getAttribute('data-sel');
   if(id){SEL[id]=e.target.checked;updateBar()}
 });
+function mergeCards(s,list){
+  var ch=false;
+  list.forEach(function(jc){
+    var c=s.cards.filter(function(x){return x.w.toLowerCase()===String(jc.w).toLowerCase()})[0];
+    if(c){
+      var nv={w:jc.w,p:jc.p||'',d:jc.d||'',x:jc.x||'',b:jc.b||[]};
+      if(JSON.stringify({w:c.w,p:c.p,d:c.d,x:c.x,b:c.b})!==JSON.stringify(nv)){c.w=nv.w;c.p=nv.p;c.d=nv.d;c.x=nv.x;c.b=nv.b;ch=true}
+    }else{s.cards.push({id:uid(),w:jc.w,p:jc.p||'',d:jc.d||'',x:jc.x||'',b:jc.b||[]});ch=true}
+  });
+  return ch;
+}
+function sync(){
+  if(typeof fetch!=='function')return;
+  fetch('sets.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(!j||!j.folders)return;
+    var ch=false;
+    j.folders.forEach(function(jf){
+      var f=S.folders.filter(function(x){return x.name===jf.name})[0];
+      jf.sets.slice().reverse().forEach(function(js){
+        if(S.hidden[js.id])return;
+        var s=null;
+        S.folders.forEach(function(ff){ff.sets.forEach(function(x){if(x.sid===js.id)s=x})});
+        if(!s&&f)s=f.sets.filter(function(x){return !x.sid&&x.name===js.name})[0]||null;
+        if(s){if(s.sid!==js.id){s.sid=js.id;ch=true}if(mergeCards(s,js.cards))ch=true}
+        else{
+          if(!f){f={id:uid(),name:jf.name,sets:[]};S.folders.unshift(f)}
+          f.sets.unshift({id:uid(),sid:js.id,name:js.name,cards:js.cards.map(function(c){return {id:uid(),w:c.w,p:c.p||'',d:c.d||'',x:c.x||'',b:c.b||[]}})});ch=true;
+        }
+      });
+    });
+    if(ch){save();if(V.name==='home'&&$('modal').hidden)render()}
+  }).catch(function(){});
+}
 if(canSpeak){try{speechSynthesis.getVoices()}catch(e){}}
-render();
+render();sync();
 })();
 </script>
 </body>
