@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>단어카드</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -34,7 +34,7 @@ h1{font-size:22px;margin:0}h3{margin:0 0 12px}
 .si{flex:1;min-width:0;cursor:pointer}.sn{font-weight:600}
 .dt{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 3px 0 6px;vertical-align:middle}
 .dt.ok{background:var(--ok)}.dt.cf{background:var(--conf)}.dt.nw{background:var(--new)}
-.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 14px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;align-items:center}
+.bar{position:sticky;bottom:0;margin:16px -14px -20px;background:var(--card);border-top:1px solid var(--line);padding:12px 14px 16px;display:flex;flex-direction:column;gap:8px;align-items:center;z-index:5}
 .bar>*{max-width:520px;width:100%}
 .bar .row .b{flex:1;padding:10px 6px;font-size:14px}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
@@ -159,7 +159,7 @@ function renderHome(){
     });
     h+='</section>';
   });
-  h+='<div style="height:calc(170px + env(safe-area-inset-bottom,0px))"></div><div id="bar" class="bar"></div>';
+  h+='<div id="bar" class="bar"></div>';
   app.innerHTML=h;updateBar();
 }
 function updateBar(){
