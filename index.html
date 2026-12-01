@@ -151,7 +151,7 @@ function renderHome(){
   if(!S.folders.length)h+='<p class="mut">폴더를 만들거나 가져오기로 시작하세요.</p>';
   S.folders.forEach(function(f){
     var nsel=f.sets.filter(function(s){return SEL[s.id]}).length;
-    h+='<section class="fol"><div class="fh"><div class="ft" data-a="folderTog" data-f="'+f.id+'"><span>'+(f.col?'▸':'▾')+'</span><b>'+esc(f.name)+'</b><span class="mut sm">'+f.sets.length+'세트'+(f.col&&nsel?' · 선택 '+nsel:'')+'</span></div><button class="b sm" data-a="addSet" data-f="'+f.id+'">+ 세트</button><button class="b sm ghost" data-a="folderMenu" data-f="'+f.id+'">⋯</button></div>';
+    h+='<section class="fol"><div class="fh">'+(f.sets.length?'<input type="checkbox" class="cb fa" data-selall="'+f.id+'"'+(nsel===f.sets.length?' checked':'')+(nsel&&nsel<f.sets.length?' data-ind="1"':'')+'>':'')+'<div class="ft" data-a="folderTog" data-f="'+f.id+'"><span>'+(f.col?'▸':'▾')+'</span><b>'+esc(f.name)+'</b><span class="mut sm">'+f.sets.length+'세트'+(f.col&&nsel?' · 선택 '+nsel:'')+'</span></div><button class="b sm" data-a="addSet" data-f="'+f.id+'">+ 세트</button><button class="b sm ghost" data-a="folderMenu" data-f="'+f.id+'">⋯</button></div>';
     if(!f.sets.length&&!f.col)h+='<div class="mut sm" style="padding:8px 0">세트가 없어요.</div>';
     if(!f.col)f.sets.forEach(function(s){
       var d=counts(s.cards);
@@ -160,7 +160,7 @@ function renderHome(){
     h+='</section>';
   });
   h+='<div id="bar" class="bar"></div>';
-  app.innerHTML=h;updateBar();
+  app.innerHTML=h;updateBar();syncFolderChecks();
 }
 function updateBar(){
   var b=$('bar');if(!b)return;
@@ -558,8 +558,22 @@ document.addEventListener('click',function(e){
 });
 document.addEventListener('change',function(e){
   var id=e.target.getAttribute&&e.target.getAttribute('data-sel');
-  if(id){SEL[id]=e.target.checked;updateBar()}
+  if(id){SEL[id]=e.target.checked;updateBar();syncFolderChecks();return}
+  var fid=e.target.getAttribute&&e.target.getAttribute('data-selall');
+  if(fid){
+    var f=S.folders.filter(function(x){return x.id===fid})[0];
+    if(f){f.sets.forEach(function(x){SEL[x.id]=e.target.checked});
+      document.querySelectorAll('[data-sel]').forEach(function(c){if(SEL[c.getAttribute('data-sel')]!==undefined)c.checked=!!SEL[c.getAttribute('data-sel')]});
+      updateBar();syncFolderChecks()}
+  }
 });
+function syncFolderChecks(){
+  S.folders.forEach(function(f){
+    var c=document.querySelector('[data-selall="'+f.id+'"]');if(!c)return;
+    var n=f.sets.filter(function(x){return SEL[x.id]}).length;
+    c.checked=n>0&&n===f.sets.length;c.indeterminate=n>0&&n<f.sets.length;
+  });
+}
 function mergeCards(s,list){
   var ch=false;
   list.forEach(function(jc){
